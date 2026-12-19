@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to golden-skills are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). All four plugins (`golden`, `golden-audit`, `golden-frontend`, `golden-learn`) share one version.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-20
+
+First public release.
+
+### Added
+
+- **Core plugin `golden`** (14 skills):
+  - Commands: `/wayfinder`, `/shape`, `/blueprint`, `/build`, `/review-code`, `/tidy`, `/prove`, `/pr`, `/diagnose`, `/fix`, `/retro`.
+  - Disciplines: `tdd`, `codebase-design`, `domain-and-adr`.
+- **Optional modules**, installed separately; the core never depends on them:
+  - `golden-audit`: `/secure`, `/perf`, `observability`.
+  - `golden-frontend`: `frontend-ui`, `browser-testing`.
+  - `golden-learn`: `/explain`, `/wait-what`, `/tour`.
+- Four paths (bug, small feature, medium feature, large project) with two human gates per feature: Gate 1 (design) and Gate 2 (acceptance).
+- One `TASKS.md` queue on every path. A small feature gets one too: `/shape` short mode writes the mini-spec as package P1.
+- Packaging:
+  - Claude Code marketplace (`.claude-plugin/marketplace.json`) with four plugins.
+  - Codex plugin manifests (`.codex-plugin/`, `.agents/plugins/marketplace.json`).
+  - Install notes for `npx skills`, Gemini CLI and manual copy.
+- Docs:
+  - `PAPER.md`: the manifesto.
+  - One page per skill in `docs/skills/`, with what it borrows from Matt Pocock and Addy Osmani.
+  - `docs/install.md`.
+- `scripts/validate.sh`: structural checks for names, links, skill independence, shared copies and manifests.
+
+[Unreleased]: https://github.com/mikaevnikita/golden-skills/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/mikaevnikita/golden-skills/releases/tag/v0.1.0

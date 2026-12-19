@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "golden-skills",
+  "description": "Lightweight SDLC rails for coding agents, built on Matt Pocock's and Addy Osmani's skills. Core plus optional modules.",
+  "owner": {
+    "name": "Nikita Mikaev"
+  },
+  "plugins": [
+    {
+      "name": "golden",
+      "version": "0.1.0",
+      "source": "./plugins/golden",
+      "description": "Core SDLC rails for coding agents: shape → blueprint → build → review-code → prove → pr, bug path diagnose → fix, plus retro and the tdd, codebase-design and domain-and-adr disciplines. Two human gates per feature.",
+      "license": "MIT",
+      "keywords": [
+        "sdlc",
+        "spec",
+        "tdd",
+        "review",
+        "acceptance",
+        "debugging"
+      ],
+      "category": "engineering"
+    },
+    {
+      "name": "golden-audit",
+      "version": "0.1.0",
+      "source": "./plugins/golden-audit",
+      "description": "Optional audit module for golden: security audit (/secure), performance audit (/perf) and telemetry rules (observability).",
+      "license": "MIT",
+      "keywords": [
+        "security",
+        "performance",
+        "observability"
+      ],
+      "category": "engineering"
+    },
+    {
+      "name": "golden-frontend",
+      "version": "0.1.0",
+      "source": "./plugins/golden-frontend",
+      "description": "Optional frontend module for golden: UI code rules (frontend-ui) and browser testing (browser-testing).",
+      "license": "MIT",
+      "keywords": [
+        "frontend",
+        "ui",
+        "e2e",
+        "browser-testing"
+      ],
+      "category": "engineering"
+    },
+    {
+      "name": "golden-learn",
+      "version": "0.1.0",
+      "source": "./plugins/golden-learn",
+      "description": "Optional learning module for golden: /explain a mechanism, /wait-what re-pitch, /tour onboarding into a project.",
+      "license": "MIT",
+      "keywords": [
+        "onboarding",
+        "explain",
+        "learning"
+      ],
+      "category": "engineering"
+    }
+  ]
+}

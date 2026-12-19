@@ -1,0 +1,5 @@
+# Small feature
+
+Read before building a small feature: TASKS.md has no `design` packages; its P1 (`Source: shape`) is the mini-spec approved at the light Gate 1.
+
+The mini-spec in SPEC.md is the plan and TASKS.md the queue (P1, then anything appended, one package at a time); there are no waves, worktrees or role split. SKILL.md "Start" steps 2–4 and 6 apply, with commands taken from `AGENTS.md`/`CLAUDE.md` and the project's scripts. Tests go at the mini-spec's `Test seams:`; if it has none, pick them as the tdd discipline says, record each as `seam — catches … / doesn't catch …` in `.scratch/<feature>/SPEC.md`, and go on. If the feature has domain interfaces, write them first as NotImplemented stubs, typecheck, commit. Then per user story, one vertical slice at a time: one test red for the right reason → the minimal code to make it green → wired to its entry point → the fast part of `check` → commit only that slice's files. Same stops and escalations; the full `check` and build at the end; the same "Finish" as SKILL.md.

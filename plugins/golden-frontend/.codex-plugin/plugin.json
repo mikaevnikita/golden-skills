@@ -1,0 +1,23 @@
+{
+  "name": "golden-frontend",
+  "version": "0.1.0",
+  "description": "Optional frontend module for golden: UI code rules (frontend-ui) and browser testing (browser-testing).",
+  "author": {
+    "name": "Nikita Mikaev"
+  },
+  "homepage": "https://github.com/mikaevnikita/golden-skills",
+  "repository": "https://github.com/mikaevnikita/golden-skills",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "golden-frontend",
+    "shortDescription": "Optional frontend module for golden",
+    "developerName": "Nikita Mikaev",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ]
+  }
+}

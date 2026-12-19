@@ -1,0 +1,64 @@
+{
+  "name": "golden-skills",
+  "interface": {
+    "displayName": "Golden Skills"
+  },
+  "plugins": [
+    {
+      "name": "golden",
+      "version": "0.1.0",
+      "description": "Core SDLC rails for coding agents: shape → blueprint → build → review-code → prove → pr, bug path diagnose → fix, plus retro and the tdd, codebase-design and domain-and-adr disciplines. Two human gates per feature.",
+      "source": {
+        "source": "local",
+        "path": "./plugins/golden"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "golden-audit",
+      "version": "0.1.0",
+      "description": "Optional audit module for golden: security audit (/secure), performance audit (/perf) and telemetry rules (observability).",
+      "source": {
+        "source": "local",
+        "path": "./plugins/golden-audit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "golden-frontend",
+      "version": "0.1.0",
+      "description": "Optional frontend module for golden: UI code rules (frontend-ui) and browser testing (browser-testing).",
+      "source": {
+        "source": "local",
+        "path": "./plugins/golden-frontend"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "golden-learn",
+      "version": "0.1.0",
+      "description": "Optional learning module for golden: /explain a mechanism, /wait-what re-pitch, /tour onboarding into a project.",
+      "source": {
+        "source": "local",
+        "path": "./plugins/golden-learn"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

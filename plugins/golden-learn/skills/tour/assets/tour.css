@@ -1,0 +1,73 @@
+/* Shared tour stylesheet. Every lesson and HTML reference page links it. No external fonts. */
+:root {
+  --ink: #1d1d1f;
+  --muted: #5f6368;
+  --rule: #d9d9de;
+  --paper: #fdfdfb;
+  --accent: #2f5d8a;
+  --ok: #1e7b45;
+  --miss: #b3261e;
+  --code-bg: #f3f3f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8e8e6;
+    --muted: #a5a5a0;
+    --rule: #3a3a3e;
+    --paper: #17171a;
+    --accent: #8db7e3;
+    --ok: #6fcf97;
+    --miss: #f28b82;
+    --code-bg: #232327;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 44rem;
+  padding: 3rem 1.5rem 5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.05rem/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+h1, h2, h3 { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.25; }
+h1 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+h2 { font-size: 1.2rem; margin-top: 2.5rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.25rem; }
+.win { color: var(--muted); font-style: italic; margin-top: 0; }
+a { color: var(--accent); }
+code, pre, .ref { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; }
+code { background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 3px; }
+pre { background: var(--code-bg); padding: 0.9rem 1rem; overflow-x: auto; border-radius: 4px; line-height: 1.45; }
+pre code { background: none; padding: 0; }
+.ref { color: var(--muted); }
+aside, .note { border-left: 3px solid var(--accent); padding: 0.25rem 0 0.25rem 1rem; color: var(--muted); }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+
+/* Quiz */
+.quiz .q { margin: 1.5rem 0; }
+.quiz .q > p:first-child { font-weight: 600; margin-bottom: 0.5rem; }
+.quiz .options { display: grid; gap: 0.5rem; }
+.quiz button {
+  font: inherit; text-align: left; cursor: pointer;
+  padding: 0.6rem 0.9rem; border: 1px solid var(--rule); border-radius: 6px;
+  background: transparent; color: var(--ink);
+}
+.quiz button:hover:not(:disabled) { border-color: var(--accent); }
+.quiz button:disabled { cursor: default; }
+.quiz button.correct { border-color: var(--ok); box-shadow: inset 3px 0 0 var(--ok); }
+.quiz button.wrong { border-color: var(--miss); box-shadow: inset 3px 0 0 var(--miss); }
+.quiz .feedback.ok { color: var(--ok); }
+.quiz .feedback.miss { color: var(--miss); }
+.quiz-score { font-weight: 600; }
+
+/* Exercise, links, ask */
+.exercise { border: 1px dashed var(--accent); border-radius: 6px; padding: 0.5rem 1rem; }
+nav.lesson-links { display: flex; justify-content: space-between; margin-top: 3rem; font-family: system-ui, sans-serif; font-size: 0.95rem; }
+.ask { margin-top: 2rem; color: var(--muted); font-style: italic; }
+
+@media print {
+  body { max-width: none; padding: 0; background: #fff; color: #000; }
+  .quiz button { break-inside: avoid; }
+  nav.lesson-links { display: none; }
+}
