@@ -4,6 +4,10 @@ All notable changes to golden-skills are recorded here. The format follows [Keep
 
 ## [Unreleased]
 
+### Changed
+
+- `LICENSE` is now the plain MIT text, so GitHub detects it. The notices of Matt Pocock's and Addy Osmani's projects moved to `NOTICE.md`, with their full license texts.
+
 ## [0.1.1] - 2026-12-20
 
 ### Fixed

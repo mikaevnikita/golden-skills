@@ -34,7 +34,7 @@ CHANGELOG.md                          release notes
 - **The core does not depend on modules.** A core skill may mention a module skill only as optional ("/secure, if installed") and must work without it.
 - **Keep `SKILL.md` bodies tight.** The body holds what the model gets wrong without it and the rationalizations it uses to skip steps. Longer material goes to `references/`; textbook material is dropped.
 - **Docs and changelog in the same PR.** A change to a skill's behaviour updates `docs/skills/<name>.md`, and every user-visible change adds a line under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
-- **Credit what you borrow.** Material taken from another project goes into the "Borrowed" table of the skill's page, and adapted text keeps its source's license notice in [LICENSE](LICENSE).
+- **Credit what you borrow.** Material taken from another project goes into the "Borrowed" table of the skill's page, and adapted text keeps its source's license notice in [NOTICE.md](NOTICE.md).
 - **Plain English.** Short sentences, no marketing words, no emoji.
 
 ## Before opening a PR

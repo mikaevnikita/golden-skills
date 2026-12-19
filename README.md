@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/mikaevnikita/golden-skills/releases"><img src="https://img.shields.io/github/v/release/mikaevnikita/golden-skills?color=B8862B&label=release" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/mikaevnikita/golden-skills?color=2B2B2B" alt="License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2B2B2B" alt="License: MIT"></a>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/format-Agent%20Skills-B8862B" alt="Agent Skills format"></a>
   <a href="docs/install.md"><img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20CLI%20%C2%B7%20Cursor%20%C2%B7%20OpenCode-4FA3A5" alt="Works with Claude Code, Codex, Gemini CLI, Cursor, OpenCode"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen" alt="PRs welcome"></a>
@@ -282,4 +282,4 @@ Versions follow [Semantic Versioning](https://semver.org/), and all four plugins
 
 ## License
 
-MIT, by Nikita Mikaev; portions adapted from Matt Pocock's and Addy Osmani's projects keep their copyright and permission notices. See [LICENSE](LICENSE).
+MIT, by Nikita Mikaev; portions adapted from Matt Pocock's and Addy Osmani's projects keep their copyright and permission notices. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
