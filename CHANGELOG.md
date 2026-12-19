@@ -4,6 +4,10 @@ All notable changes to golden-skills are recorded here. The format follows [Keep
 
 ## [Unreleased]
 
+### Added
+
+- `docs/install.md`: an Updating section with the update command for each install route.
+
 ## [0.1.2] - 2026-12-20
 
 ### Added

@@ -213,7 +213,7 @@ claude plugin marketplace update golden-skills
 claude plugin update golden@golden-skills
 ```
 
-With the `skills` installer, run `npx skills@latest update`. For Gemini CLI or a manual copy, install the new version the same way you installed the first. What changed is in [CHANGELOG.md](CHANGELOG.md).
+In Codex, run `codex plugin marketplace upgrade golden-skills`. With the `skills` installer, run `npx skills@latest update`. For Gemini CLI or a manual copy, install the new version the same way you installed the first. All routes, including Claude Code auto-update, are in [docs/install.md](docs/install.md#updating). What changed is in [CHANGELOG.md](CHANGELOG.md).
 </details>
 
 <details>

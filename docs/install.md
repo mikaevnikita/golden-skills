@@ -54,6 +54,27 @@ gemini skills install https://github.com/mikaevnikita/golden-skills.git --path p
 
 Copy `plugins/<package>/skills/<skill>/` folders into your agent's skills directory (for example `.claude/skills/`, `.opencode/skills/`, `~/.codex/skills/`). Each folder is self-contained.
 
+## Updating
+
+Every route pulls the latest release from this repository. Changes are listed in [CHANGELOG.md](../CHANGELOG.md).
+
+```bash
+# Claude Code (restart afterwards)
+claude plugin marketplace update golden-skills
+claude plugin update golden@golden-skills
+claude plugin update golden-audit@golden-skills      # and any other module you installed
+
+# Codex
+codex plugin marketplace upgrade golden-skills
+
+# npx skills (Cursor, OpenCode, Windsurf, Amp, Pi, …)
+npx skills@latest update
+```
+
+- **Claude Code auto-update:** `/plugin` → Marketplaces → golden-skills → enable auto-update. It is off by default for third-party marketplaces.
+- **Gemini CLI:** run the install command again.
+- **Manual:** `git pull` in your clone and copy the skill folders again.
+
 ## Project setup the skills expect
 
 - One aggregate `check` command (lint, types, tests, architecture imports) named in `CLAUDE.md`/`AGENTS.md`; `/blueprint` proposes it if missing.
