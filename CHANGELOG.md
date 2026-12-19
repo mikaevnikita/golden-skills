@@ -4,6 +4,12 @@ All notable changes to golden-skills are recorded here. The format follows [Keep
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-20
+
+### Added
+
+- A `README.md` in each plugin folder (skills, install, what the plugin runs), as Anthropic's plugin directory requires.
+
 ### Changed
 
 - `LICENSE` is now the plain MIT text, so GitHub detects it. The notices of Matt Pocock's and Addy Osmani's projects moved to `NOTICE.md`, with their full license texts.
@@ -40,6 +46,7 @@ First public release.
   - `docs/install.md`.
 - `scripts/validate.sh`: structural checks for names, links, skill independence, shared copies and manifests.
 
-[Unreleased]: https://github.com/mikaevnikita/golden-skills/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/mikaevnikita/golden-skills/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/mikaevnikita/golden-skills/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/mikaevnikita/golden-skills/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/mikaevnikita/golden-skills/releases/tag/v0.1.0

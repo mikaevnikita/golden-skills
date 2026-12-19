@@ -16,6 +16,7 @@ The bar for a new skill or a new rule is the one in [PAPER.md](PAPER.md): write 
 plugins/<package>/                    golden, golden-audit, golden-frontend, golden-learn
   .claude-plugin/plugin.json          Claude Code plugin manifest
   .codex-plugin/plugin.json           Codex plugin manifest
+  README.md                           plugin page for the Claude directory (update its skill table)
   skills/<name>/SKILL.md              the skill itself
   skills/<name>/references/           details loaded on demand
 docs/skills/<name>.md                 one page per skill: how it works, inputs and outputs, what it borrowed
