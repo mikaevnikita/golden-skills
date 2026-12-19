@@ -1,6 +1,6 @@
 ---
 name: fix
-description: Run the approved "Run by: /fix" packages of a bug folder's .scratch/<bug>/TASKS.md. After the /diagnose fix gate, turn the red regression test green with the minimal fix at the proved cause, the owner's approach; also acceptance remarks and picked security or performance findings on that bug. Ends on a green fix/<bug>; /review-code comes next.
+description: 'Run the approved "Run by: /fix" packages of a bug folder''s .scratch/<bug>/TASKS.md. After the /diagnose fix gate, turn the red regression test green with the minimal fix at the proved cause, the owner''s approach; also acceptance remarks and picked security or performance findings on that bug. Ends on a green fix/<bug>; /review-code comes next.'
 disable-model-invocation: true
 ---
 

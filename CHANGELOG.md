@@ -4,6 +4,13 @@ All notable changes to golden-skills are recorded here. The format follows [Keep
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-20
+
+### Fixed
+
+- Five skills (`tdd`, `codebase-design`, `fix`, `retro`, `tour`) had unquoted `: ` in their frontmatter `description`. Strict YAML parsers, such as the one in `npx skills`, skipped them. The values are now quoted.
+- `scripts/validate.sh` now fails on unquoted frontmatter values containing `: ` or ` #`.
+
 ## [0.1.0] - 2026-12-20
 
 First public release.
@@ -29,5 +36,6 @@ First public release.
   - `docs/install.md`.
 - `scripts/validate.sh`: structural checks for names, links, skill independence, shared copies and manifests.
 
-[Unreleased]: https://github.com/mikaevnikita/golden-skills/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/mikaevnikita/golden-skills/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/mikaevnikita/golden-skills/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/mikaevnikita/golden-skills/releases/tag/v0.1.0

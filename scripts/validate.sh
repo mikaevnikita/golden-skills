@@ -12,6 +12,9 @@ for f in plugins/*/skills/*/SKILL.md; do
   desc=$(awk '/^---$/{n++; next} n==1 && /^description:/{print "x"; exit}' "$f")
   [ "$name" = "$dir" ] || err "$f: name '$name' != folder '$dir'"
   [ -n "$desc" ] || err "$f: no description"
+  # Strict YAML: an unquoted value with ": " or " #" breaks parsers other than Claude Code's.
+  bad=$(awk '/^---$/{n++; next} n==1 && /^[a-z-]+: [^'"'"'"]/{v=$0; sub(/^[a-z-]+: /,"",v); if (v ~ /: | #/) print $1}' "$f")
+  [ -z "$bad" ] || err "$f: quote the frontmatter value of $bad"
   names+=("$name")
 done
 dups=$(printf '%s\n' "${names[@]}" | sort | uniq -d); [ -z "$dups" ] || err "duplicate skill names: $dups"

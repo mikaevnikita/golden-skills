@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: Reference vocabulary and rules for the shape of code: deep modules, interfaces, seams, ports, contracts. Use when designing or changing a module's interface, placing a seam, defining a public or network API contract, error semantics, or idempotency. A reference, not a process.
+description: 'Reference vocabulary and rules for the shape of code: deep modules, interfaces, seams, ports, contracts. Use when designing or changing a module''s interface, placing a seam, defining a public or network API contract, error semantics, or idempotency. A reference, not a process.'
 ---
 
 # Codebase design

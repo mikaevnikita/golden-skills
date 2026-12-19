@@ -1,6 +1,6 @@
 ---
 name: tour
-description: Onboard the owner into this project over several sessions: a mission, a starting-level check, a project map, then short HTML lessons with quizzes and exercises on the real repo, kept in .scratch/tour/. Rerun to continue the tour. Not for one mechanism (/explain) or for topics outside this repo.
+description: 'Onboard the owner into this project over several sessions: a mission, a starting-level check, a project map, then short HTML lessons with quizzes and exercises on the real repo, kept in .scratch/tour/. Rerun to continue the tour. Not for one mechanism (/explain) or for topics outside this repo.'
 disable-model-invocation: true
 argument-hint: "What do you need to be able to do in this project, and by when?"
 ---

@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Test-first discipline for any change in behaviour. Use when building a feature, fixing a bug, changing a rule, or asked for tests or red-green-refactor, even when tests are not mentioned and the change looks obvious. The rules: stated seams, red before green, expected values from an independent source. Not for changes with nothing independent to assert against (config, wiring, plain CRUD delegation, type annotations, docs, static content), behaviour-preserving refactors, or browser testing.
+description: 'Test-first discipline for any change in behaviour. Use when building a feature, fixing a bug, changing a rule, or asked for tests or red-green-refactor, even when tests are not mentioned and the change looks obvious. The rules: stated seams, red before green, expected values from an independent source. Not for changes with nothing independent to assert against (config, wiring, plain CRUD delegation, type annotations, docs, static content), behaviour-preserving refactors, or browser testing.'
 ---
 
 # TDD

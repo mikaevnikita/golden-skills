@@ -1,6 +1,6 @@
 {
   "name": "golden-learn",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Optional learning module for golden: /explain a mechanism, /wait-what re-pitch, /tour onboarding into a project.",
   "author": {
     "name": "Nikita Mikaev"

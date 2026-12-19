@@ -1,6 +1,6 @@
 ---
 name: retro
-description: Retrospective on a session or a finished feature or fix. Finds the moments the agent struggled (session logs, .scratch artefacts, git, recently merged PRs and review comments) and proposes fixes to its environment, not its code: checks, pointers, coding standards, reviewer rules, steering, tools, access. Ordered by severity; applies only what the owner picks. Run after a hard session; a smooth one teaches little.
+description: 'Retrospective on a session or a finished feature or fix. Finds the moments the agent struggled (session logs, .scratch artefacts, git, recently merged PRs and review comments) and proposes fixes to its environment, not its code: checks, pointers, coding standards, reviewer rules, steering, tools, access. Ordered by severity; applies only what the owner picks. Run after a hard session; a smooth one teaches little.'
 disable-model-invocation: true
 ---
 
