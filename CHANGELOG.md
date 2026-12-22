@@ -4,6 +4,8 @@ All notable changes to golden-skills are recorded here. The format follows [Keep
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-23
+
 ### Changed
 
 - **Models fit the harness.** The skills recognise where they run (Claude Code, OpenCode, Codex, Cursor, Gemini CLI or another), find which models are available there and offer only those. Roles and `Model:` lines name a tier, strong or everyday, instead of Opus or Sonnet. `MODELS.md` records the harness; an existing file without that line is read as Claude Code. See `docs/install.md`.
@@ -68,7 +70,8 @@ First public release.
   - `docs/install.md`.
 - `scripts/validate.sh`: structural checks for names, links, skill independence, shared copies and manifests.
 
-[Unreleased]: https://github.com/mikaevnikita/golden-skills/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/mikaevnikita/golden-skills/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/mikaevnikita/golden-skills/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/mikaevnikita/golden-skills/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/mikaevnikita/golden-skills/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/mikaevnikita/golden-skills/compare/v0.1.0...v0.1.1

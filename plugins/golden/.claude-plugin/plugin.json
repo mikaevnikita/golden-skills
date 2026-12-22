@@ -1,6 +1,6 @@
 {
   "name": "golden",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Core SDLC rails for coding agents: shape → blueprint → build → review-code → prove → pr, bug path diagnose → fix, plus retro and the tdd, codebase-design and domain-and-adr disciplines. Two human gates per feature.",
   "author": {
     "name": "Nikita Mikaev"
