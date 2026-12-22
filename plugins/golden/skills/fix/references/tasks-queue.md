@@ -47,7 +47,7 @@ Add it after the last package (before `## Build log`), and one line at the end o
 - AC: <observable; for a remark: its acceptance row turning ✓>
 - Verification: <commands>
 - Size: S | M · Risk: low | med | high
-- Model: <only for a critical piece: opus high | opus max — why> (optional)
+- Model: <only for a critical piece: strong high | strong max — why> (optional)
 - Status: todo | needs owner
   - T<n>.1 <what it delivers> — AC: <…>
 ```

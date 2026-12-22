@@ -4,9 +4,19 @@ Read before the first question, gate or summary. It covers every question to the
 
 ## Use the question tool
 
-- **`AskUserQuestion` available** (Claude Code; another harness may have its own question dialog): ask through it, not as text. Up to 4 questions a call, 2–4 options each, a header of at most 12 characters. The recommended option goes first, its label ends with "(Recommended)". "Other" is added for you; do not add it. `multiSelect: true` when several options can hold at once.
-- **Not available or denied**: ask in text with the same content, options numbered, the recommended one first, so the owner can answer "1" or "yes". Then end the turn.
-- **Only the main session asks.** A subagent has no dialog: it reports the question to you, and you ask.
+Look for a question tool among **your own tools**; "the question tool" in these skills means that one. Names as of 2026-12-23:
+
+| Harness | Tool | Good to know |
+|---|---|---|
+| Claude Code | `AskUserQuestion` | may be deferred: load it through tool search first |
+| OpenCode | `question` | `multiple` for several answers; the client must support it |
+| Codex | `request_user_input` | often only in Plan mode; do not ask the owner to change modes for it |
+| Cursor | its ask-questions tool | may keep working while it waits: do not build on an answer you do not have |
+| Gemini CLI | `ask_user` | `type`: `choice`, `text`, `yesno` |
+
+- **There is one, under any name**: ask through it, not as text. Its own description decides the limits and field names. Where it is silent: up to 4 questions a call, 2–4 options each, a header of at most 12 characters. It allows fewer → split into several calls. The recommended option goes first, its label ends with "(Recommended)". Add an "Other" option only if the tool has no free answer of its own. Use its multiple-choice setting when several options can hold at once; it has none → ask that question in text.
+- **There is none, or the call fails or is unavailable in this mode**: ask in text with the same content, options numbered, the recommended one first, so the owner can answer "1" or "yes". Then end the turn. Do not try the tool again in this session, and do not call a tool you do not have. The owner dismissed the question: that is not an answer and not an approval; ask in text what they would like instead.
+- **Only the main session asks.** A subagent reports the question to you, and you ask.
 - A question with no sensible options (a name, a free description) is asked in text.
 
 ## What every question holds
@@ -42,7 +52,7 @@ Good:
 
 ## Picking from a list
 
-Up to 16 items: `multiSelect`, at most 4 options a question, grouped by seriousness, each item named by what goes wrong. More than that, or a long tail of small ones: first ask "the serious ones (Recommended) / everything / let me choose / nothing", then the items only if they want to choose.
+Up to 16 items: multiple choice, at most 4 options a question, grouped by seriousness, each item named by what goes wrong. More than that, or a long tail of small ones: first ask "the serious ones (Recommended) / everything / let me choose / nothing", then the items only if they want to choose.
 
 ## When
 

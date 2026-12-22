@@ -84,26 +84,39 @@ npx skills@latest update
 
 ## Models, reasoning and window
 
-The first command of a feature, bug or audit asks which models should do the work and saves the answer in `.scratch/<name>/MODELS.md`; later commands reuse it. The standard settings:
+The first command of a feature, bug or audit recognises the harness it runs in, finds which models you have there, and asks which should do the work. It offers only models from that list and saves the answer in `.scratch/<name>/MODELS.md`; later commands reuse it. Continue the same feature in another harness and it asks again. The standard settings:
 
 | Work | Model | Reasoning |
 |---|---|---|
-| Interview, design | Opus 5.6 | high |
-| Coding, tests, performance | Sonnet 5.6 | medium |
-| Review, security | Opus 5.6 | high |
-| Acceptance | Sonnet 5.6 | high |
-| PR | Sonnet 5.6 | low |
+| Interview, design | strong | high |
+| Coding, tests, performance | everyday | medium |
+| Review, security | strong | high |
+| Acceptance | everyday | high |
+| PR | everyday | low |
 
-The context window is 200k for all.
+What each harness allows (checked 2026-12-23):
 
-**Critical pieces** go to Opus on high or max reasoning, whatever the table says: where a mistake would lose money or data, open access, could not be undone or would go unnoticed, or where the logic is hard in itself. `/blueprint` gives such a piece its own package and names it on the approval page. In `/build` its subagents start on the stronger model. When the work runs in your own session (`/fix`, a small feature), the agent stops before the piece and offers a separate agent on Opus, or the commands to switch the session.
+| Harness | Where the model list comes from | How a subagent gets its model |
+|---|---|---|
+| Claude Code | the subagent tool; strong is Opus, everyday is Sonnet | per call, automatically |
+| OpenCode | `opencode models` | agent files in `.opencode/agents/` |
+| Codex | the subagent tool, or you name two from `/model` | per call, or agent files in `.codex/agents/` |
+| Cursor | the subagent tool, `agent models`, or you name two from the picker | per call, or agent files in `.cursor/agents/` |
+| Gemini CLI | you name two from `/model` | agent files in `.gemini/agents/`; no reasoning setting |
+| Any other | the subagent tool, if it lists models | per call if it can; otherwise everything runs on the session's model |
 
-In Claude Code, subagents get their model and reasoning automatically. Two things work differently:
+Agent files are created only if you pick an option that says so, and are kept out of git.
 
-- **Your own session.** A skill cannot switch the model it runs on. It tells you the commands once, for example `/model opus` and `/effort high`.
-- **The window.** It is one setting for the session and its subagents: `CLAUDE_CODE_DISABLE_1M_CONTEXT=1`. If you choose 200k, the skill adds it to `.claude/settings.local.json` of the project, and it works from the next session. To go back, remove that line.
+**Critical pieces** go to the strong model on high or max reasoning, whatever the table says: where a mistake would lose money or data, open access, could not be undone or would go unnoticed, or where the logic is hard in itself. `/blueprint` gives such a piece its own package and names it on the approval page. In `/build` its subagents start on the stronger model. When the work runs in your own session (`/fix`, a small feature), the agent stops before the piece and offers a separate agent on the strong model, or the commands to switch the session.
 
-In another harness the skill uses its own controls and says what it could not set.
+Two things a skill cannot do by itself:
+
+- **Your own session.** A skill cannot switch the model it runs on. It tells you the commands once, for example `/model opus` and `/effort high` in Claude Code.
+- **The window.** Only Claude Code has a setting for it, one for the session and its subagents: `CLAUDE_CODE_DISABLE_1M_CONTEXT=1`. If you choose the standard 200k, the skill adds it to `.claude/settings.local.json` of the project, and it works from the next session. To go back, remove that line.
+
+## Questions to you
+
+The skills ask through the harness's own question dialog: `AskUserQuestion` in Claude Code, `question` in OpenCode, `ask_user` in Gemini CLI, `request_user_input` in Codex where the mode allows it, Cursor's question tool. Where there is none, the same question comes as text with numbered options.
 
 ## Checking the package
 

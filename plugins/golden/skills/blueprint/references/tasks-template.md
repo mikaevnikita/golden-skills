@@ -28,7 +28,7 @@ W2: P3 (← P1)
 - AC: <observable; fails on the base commit>
 - Verification: <commands>
 - Size: S | M | L · Risk: low | med | high
-- Model: <only for a critical piece: opus high | opus max — why>
+- Model: <only for a critical piece: strong high | strong max — why>
 - Status: todo
   - T1.1 <what it delivers> — AC: <…>
   - T1.2 …

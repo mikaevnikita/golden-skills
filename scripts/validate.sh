@@ -31,7 +31,7 @@ done < <(find plugins -name '*.md') | tee /dev/stderr | grep -q FAIL && fail=1
 grep -rnE '\.\./\.\./|skills/[a-z-]+/(references|SKILL\.md)' plugins --include='*.md' && err "cross-skill path reference"
 
 # 4. Shared copies stay identical.
-for shared in tasks-queue ask-owner models design-review; do
+for shared in tasks-queue ask-owner models harness-models design-review; do
   n=$(md5sum plugins/*/skills/*/references/$shared.md 2>/dev/null || md5 -r plugins/*/skills/*/references/$shared.md)
   [ "$(echo "$n" | awk '{print $1}' | sort -u | wc -l)" -le 1 ] || err "$shared.md copies differ"
 done

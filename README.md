@@ -220,7 +220,7 @@ In Codex, run `codex plugin marketplace upgrade golden-skills`. With the `skills
 <details>
 <summary><b>Which models does it use?</b></summary>
 
-The first command of a feature offers standard settings per kind of work (for example Opus for design and review, Sonnet for coding and tests, a 200k window) and lets you choose your own. The answer is saved in `.scratch/<feature>/MODELS.md` and reused by later commands. The full table is in [docs/install.md](docs/install.md#models-reasoning-and-window).
+The first command of a feature checks which harness it runs in and which models you have there, then offers standard settings: a strong model for design and review, an everyday one for coding and tests (in Claude Code, Opus and Sonnet). You can choose your own. The answer is saved in `.scratch/<feature>/MODELS.md` and reused by later commands. The full table is in [docs/install.md](docs/install.md#models-reasoning-and-window).
 </details>
 
 <details>

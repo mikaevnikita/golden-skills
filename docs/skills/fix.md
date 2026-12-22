@@ -15,7 +15,7 @@ Turns a proved bug's red regression test green with the smallest change at the c
 
 ## How it works
 
-Runs in the current session; a fresh one is better than the one that debugged. For a [critical fix](../install.md#models-reasoning-and-window) it offers a separate agent on Opus or a switch of the session.
+Runs in the current session; a fresh one is better than the one that debugged. For a [critical fix](../install.md#models-reasoning-and-window) it offers a separate agent on the strong model or a switch of the session.
 
 1. **Find the work.** Takes `<bug>` from the argument or the `fix/<bug>` branch and picks only approved `Run by: /fix` packages from `.scratch/<bug>/TASKS.md`. If there are none, it stops.
 2. **Entry check**, before any edit: the regression test has not changed since the red sha and is still red with the recorded symptom. Otherwise it goes back to /diagnose.

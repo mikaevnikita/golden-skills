@@ -4,6 +4,11 @@ All notable changes to golden-skills are recorded here. The format follows [Keep
 
 ## [Unreleased]
 
+### Changed
+
+- **Models fit the harness.** The skills recognise where they run (Claude Code, OpenCode, Codex, Cursor, Gemini CLI or another), find which models are available there and offer only those. Roles and `Model:` lines name a tier, strong or everyday, instead of Opus or Sonnet. `MODELS.md` records the harness; an existing file without that line is read as Claude Code. See `docs/install.md`.
+- **Questions use the question tool of the current harness**, not only `AskUserQuestion`, and fall back to numbered text where there is none.
+
 ## [0.2.0] - 2026-12-22
 
 ### Added
