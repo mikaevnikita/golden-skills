@@ -104,10 +104,11 @@ After the owner's answer at the fix gate, append to `.scratch/<bug>/TASKS.md` by
 
 ```
 DEBUG <bug> · fix/<bug> @ <red sha> · .scratch/<bug>/DEBUG.md
-Symptom: <one line> · Loop: `<command>` red (<rate>)
-Cause: H<n> — <one line>, proved by <probe>
-Red test: <file › name> at <sha> | no seam: loop is the proof (finding → refactoring feature)
+What goes wrong: <one line> · reproduced with `<command>` (<every time | k of n>)
+Cause: <one line, plain words>, proved by <probe>
+Test that catches it: <file › name>, fails now | no place for a proper test: the command above is the proof, and why
 Fix: <proposed approach> · alternatives: <one line each>
-Door: <one-way | two-way> · Blast radius: <word> · Escalation zone: <none | which>
-Fix gate: "ок", another approach, or escalate (design change → /blueprint)?
+Can it be undone: <yes, how | no, why> · If the fix is wrong: <who or what suffers> · Sensitive area: <none | money, access, data, …>
 ```
+
+Then the question: this fix, one of the alternatives, or a design change (/blueprint).

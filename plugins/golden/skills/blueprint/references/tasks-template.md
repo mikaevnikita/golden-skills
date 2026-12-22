@@ -28,6 +28,7 @@ W2: P3 (← P1)
 - AC: <observable; fails on the base commit>
 - Verification: <commands>
 - Size: S | M | L · Risk: low | med | high
+- Model: <only for a critical piece: opus high | opus max — why>
 - Status: todo
   - T1.1 <what it delivers> — AC: <…>
   - T1.2 …
@@ -60,6 +61,7 @@ A **package** groups the tasks of one slice (or a few close slices) that share f
 - One package fits one fresh agent context: roughly ≤ 8 files touched.
 - Size: XS (1 file) · S (1–2) · M (3–5) · L (5–8) · **XL (8+): split, no exceptions**.
 - Split further when it would take more than one session, needs more than 3 AC, spans two independent subsystems, or has "and" in its name.
+- **Critical piece** ([models.md](models.md)): give it its own package, as small as it can be, with a `Model:` line, so the stronger model is spent only there.
 - **File zone**: modules and directories, plus the named shared files (barrel exports, router, DI wiring, lockfile, migrations folder). No line numbers.
 
 ## Waves

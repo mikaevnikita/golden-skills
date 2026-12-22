@@ -10,6 +10,8 @@ You make a proved bug go away with the least change, by the approach the owner a
 
 You run in this session. A fresh session is better than the one that debugged: the dead ends stay out of the fix.
 
+This command is the role "Coders" in `.scratch/<bug>/MODELS.md`; no file → ask once ([references/models.md](references/models.md)). A critical fix (a `Model:` line, or an escalation zone such as money, access or data) is offered to a separate agent on Opus, or to this session after a switch, before the first attempt: "Critical pieces" there. Everything you tell or ask the owner follows [references/ask-owner.md](references/ask-owner.md): the question tool, plain language, no internal codes. A blocker is asked at once, not in the final report.
+
 ## Start
 
 1. **Folder**: `<bug>` is the owner's argument, else the `.scratch/` folder matching the branch `fix/<bug>`. Ambiguous: ask.
@@ -56,7 +58,7 @@ Acceptance remarks (`acceptance R-n`), security findings (`secure SA-n`), perfor
 3. Report:
    ```
    FIX <bug> · fix/<bug> @ <sha> · packages done 1/1 · blocked: —
-   Cause: H<n> held — <one line> · Change: <file:line, one line>
+   Cause: <one line, plain words>, confirmed · Change: <file:line, one line>
    Proof: <test> red at <red sha> → green at <sha> · original scenario gone
    Checks: suite ✓ · build ✓ · typecheck ✓ · attempts: 1
    NOTICED BUT NOT TOUCHING: <…> | —

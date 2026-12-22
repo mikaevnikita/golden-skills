@@ -18,7 +18,7 @@ Large project:  /wayfinder [map gate] → each epic follows the medium path
 | [/shape](shape.md) | command | Interview the owner until you share one understanding; write the business part of `SPEC.md` (or a short mini-spec) |
 | [/blueprint](blueprint.md) | command | Technical design, slicing plan in `TASKS.md` and draft ADRs, then Gate 1 |
 | [/build](build.md) | command | Build the approved plan wave by wave (fresh tester, then fresh coder), or a small feature in one session |
-| [/review-code](review-code.md) | command | Fresh reviewer per lens, one round of fixes, `REVIEW-REPORT.md` |
+| [/review-code](review-code.md) | command | Fresh reviewer per lens, fixes reviewed again by a fresh one, `REVIEW-REPORT.md` |
 | [/prove](prove.md) | command | Gate 2: fresh acceptance checks into `ACCEPTANCE.md` with a READY / NOT READY verdict |
 | [/pr](pr.md) | command | Squash the accepted tip, strip workflow files, open a self-contained draft PR |
 | [/diagnose](diagnose.md) | command | Find a bug's proved cause and lock it with a red regression test; ends at the fix gate |

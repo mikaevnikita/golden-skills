@@ -31,7 +31,8 @@ CHANGELOG.md                          release notes
 
 - **Skill name equals folder name.** The `name:` in `SKILL.md` frontmatter matches `skills/<name>/`, and names are unique across packages.
 - **Skills never reference each other's files by path.** A skill may name another skill (`/blueprint`, `tdd`), but it never links into another skill's folder. Each folder must work when copied alone.
-- **`tasks-queue.md` copies stay identical.** Several skills carry `references/tasks-queue.md`. Change one, change them all to the same bytes.
+- **Shared reference copies stay identical.** Several skills carry the same `tasks-queue.md`, `ask-owner.md`, `models.md` or `design-review.md` in `references/`. Change one, change them all to the same bytes; `scripts/validate.sh` checks it.
+- **Talk to the owner by `ask-owner.md`.** Questions go through the harness's question dialog, with what the user will see, options and a recommendation, in plain language and without internal codes.
 - **The core does not depend on modules.** A core skill may mention a module skill only as optional ("/secure, if installed") and must work without it.
 - **Keep `SKILL.md` bodies tight.** The body holds what the model gets wrong without it and the rationalizations it uses to skip steps. Longer material goes to `references/`; textbook material is dropped.
 - **Docs and changelog in the same PR.** A change to a skill's behaviour updates `docs/skills/<name>.md`, and every user-visible change adds a line under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
@@ -52,7 +53,7 @@ Both must pass. If you changed how a skill behaves, run it on a real task once a
 ## Pull requests
 
 - One topic per PR, with what changed and why.
-- Name the skill in the title when the change touches one, for example `review-code: verify citations before the fix round`.
+- Name the skill in the title when the change touches one, for example `review-code: verify citations before the fixes`.
 
 ## Versioning and releases
 

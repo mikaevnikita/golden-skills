@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 You are the **orchestrator** of Gate 2. The owner reads one page, `.scratch/<feature>/ACCEPTANCE.md`, and decides from it alone, so the page must say what was proved and by what, not what the build intended. You pin the tip, run the checks, hand the tracing and the walk-through to **fresh** subagents with pointers, verify their citations, apply the verdict rules, and write the page. You fix nothing, edit no code or tests, and never deploy: a gap becomes a remark the owner can pick. In TASKS.md you only append.
 
+Each subagent starts with the model and reasoning of its role from `.scratch/<feature>/MODELS.md`; no file → ask once, before the gate ([references/models.md](references/models.md)). Everything you tell or ask the owner follows [references/ask-owner.md](references/ask-owner.md): the question tool, plain language, no internal codes.
+
 ## Pick the mode
 
 `<feature>` is the owner's argument, else the `.scratch/` folder matching the branch (`build/<feature>`, `fix/<bug>`). Ambiguous: ask.
@@ -30,7 +32,7 @@ All of these, before any subagent starts:
 Save every output to `.scratch/<feature>/prove/<name>.txt`; the page cites these files.
 1. **Checks on the tip**: `check`, build and the slow commands from SPEC §16 (else `CLAUDE.md` Commands and the project scripts). Red → NOT READY at once; still write the page, the owner should see why.
 2. **Thresholds**: every runnable SPEC §23 command, as many times as its row says. Each row ends as `number | fact | command`; a row with no command, or needing an environment you lack, goes to `not measured` with the reason. Never estimate a number and never copy one from an older tip.
-3. **REVIEW-REPORT.md**: the open findings, NOT FIXED, OBJECTION, NOT RESOLVED and NEW PROBLEM items, the escalations, Prove-It (bugfix), the excluded packages. You collect them so the owner never has to read the review.
+3. **REVIEW-REPORT.md**: the open findings, NOT FIXED, OBJECTION, NOT RESOLVED items, the escalations, Prove-It (bugfix), the excluded packages. You collect them so the owner never has to read the review.
 4. **Deviations**: SPEC §13 entries marked `(build Q-n)`, the escalations in TASKS and their answers, packages `blocked`/`waiting` (their scenarios are unbuilt scope).
 5. **Audits**: `.scratch/<feature>/SECURITY.md` (/secure) and `PERF.md` (/perf) are optional, and so are the skills that write them. Neither report present → one line in "Open": `security/perf audit not run`; a remark only if a risky path in `CLAUDE.md`/`AGENTS.md` that the diff touches requires that audit. A report present → for each: stale (its recorded sha is not HEAD and code changed since: `git diff --stat <sha>..HEAD -- . ':!.scratch'` is non-empty); open Critical; open High; or ok. Highlight only what the design approved: /secure when SPEC §24 has a sensitive area, /perf when §23 has performance thresholds or §22 load tests. Then stale, an open Critical or an open High → highlight (an open High is shown, it does not block alone); one report present and the other missing → `missing` in its line, highlighted only if the design approved it; otherwise list the status in one line. Never run the audits yourself.
 
@@ -48,16 +50,16 @@ Each claim is a hypothesis until its citation resolves: open the test at `file:l
 
 **NOT READY** if any of: `check` or build red; an invariant with no test (a red line, always); a scenario or `Accept:` line with no test, a failing test, or unbuilt; a deviation from the SPEC the owner has not answered; anything the design approved and the tip lacks: a feature flag (or one of its states untested), a passing load test, the planned automated tests, a rollback plan with feasible steps, a reversible migration, metrics, a healthcheck, an alert rule; a measured threshold over its number; an open Critical in REVIEW-REPORT, SECURITY.md or PERF.md; the walk-through or its must-fail step not behaving as the SPEC says. Otherwise **READY**. `not measured`, missing audits and owner-confirms items never block alone; they are shown.
 
-Every ✗ and every highlight gets a remark ID `R-n` on its row, so the owner can pick by ID.
+Every ✗ and every highlight gets a remark ID `R-n` on its row. The ID is for the files; the owner picks by what is wrong.
 
 ## Write ACCEPTANCE.md
 
-`.scratch/<feature>/ACCEPTANCE.md` in the owner's language, from [references/acceptance-template.md](references/acceptance-template.md), blocks in its order, `Status: awaiting owner`. Every row names its evidence (test file, command output under `prove/`, `file:line`). Post the chat summary from the template, then stop for the owner. In a non-interactive run, the page is the result: stop there.
+`.scratch/<feature>/ACCEPTANCE.md` in the owner's language, from [references/acceptance-template.md](references/acceptance-template.md), blocks in its order, `Status: awaiting owner`. Every row names its evidence (test file, command output under `prove/`, `file:line`). Post the chat summary from the template, then ask through the question tool: accept, or fix; each remark an option named by what is wrong and what it means. In a non-interactive run, the page is the result: stop there.
 
 ## The owner's answer
 
-- **Remarks to fix** ("fix R-2, R-5"): the pick is the approval; `Status: approved` in SPEC and TASKS is not reset. Append one package to `.scratch/<feature>/TASKS.md` by [references/tasks-queue.md](references/tasks-queue.md) (create the file if there is none): `Source: acceptance R-2, R-5`, `Run by: /fix` in bugfix mode, else `/build`. Record the pick and the package under "Owner's decision". Then /review-code (delta) → /prove.
-- **A remark that is not a fix**: one that changes a scenario, contract, invariant, ADR or §17 interface → escalation on the page (`❓ … ➡️ …`), next step /blueprint; one that shows the bug's cause was wrong → next step /diagnose; one outside the repo (an alert route, a flag-service setting) stays under "Owner confirms".
+- **Remarks to fix**: match each picked option to its `R-n`; the pick is the approval; `Status: approved` in SPEC and TASKS is not reset. Append one package to `.scratch/<feature>/TASKS.md` by [references/tasks-queue.md](references/tasks-queue.md) (create the file if there is none): `Source: acceptance R-2, R-5`, `Run by: /fix` in bugfix mode, else `/build`. Record the pick and the package under "Owner's decision". Then /review-code (delta) → /prove.
+- **A remark that is not a fix**: one that changes a scenario, contract, invariant, ADR or §17 interface → escalation on the page, asked at once, next step /blueprint; one that shows the bug's cause was wrong → next step /diagnose; one outside the repo (an alert route, a flag-service setting) stays under "Owner confirms".
 - **Accepted**: read the owner's intent, do not interrogate. Set `Status: accepted <date>` and post `Next: /pr`. On a NOT READY page, the blocking `R-n` the owner did not pick become accepted risks under "Open", with the owner's words if they gave any.
 
 ## Rationalizations

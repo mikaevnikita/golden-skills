@@ -2,7 +2,7 @@
 
 > Package: `golden`  ·  Invocation: owner command
 
-/build executes an approved plan and ends on a built branch. On the medium path it runs the `TASKS.md` signed at Gate 1, wave by wave: for each package a fresh tester writes the tests red, then a different fresh coder makes them green without touching the tests. On the small path it builds a feature from a mini-spec approved in the same session, test first, one slice at a time. The agent orchestrates: it delegates hands-on work, checks every result mechanically, and stops only for soft escalations.
+/build executes an approved plan and ends on a built branch. On the medium path it runs the `TASKS.md` signed at Gate 1, wave by wave: for each package a fresh tester writes the tests red, then a different fresh coder makes them green without touching the tests. On the small path it builds a feature from a mini-spec approved in the same session, test first, one slice at a time. The agent orchestrates: it delegates hands-on work, checks every result mechanically, and asks the owner only when a blocker appears.
 
 ## When to use
 
@@ -17,13 +17,13 @@
 
 1. **Mode.** Full, degraded (no subagents or worktrees: same checks, run sequentially), or small feature (`TASKS.md` with no design packages: P1 from /shape, then anything appended).
 2. **Start checks.** An approved plan, a clean tree outside `.scratch/`, the SPEC §16 commands, and `check` on the base commit; an unexpected red stops the run. It then creates the integration branch `build/<feature>`.
-3. **Interfaces first.** A fresh subagent writes the §17 domain interfaces as stubs that throw NotImplemented. Once checked against the SPEC they are frozen.
-4. **Each package**, at most three in parallel, each in its own worktree:
+3. **Interfaces first.** A fresh subagent writes the §17 domain interfaces as stubs that throw NotImplemented, from the patch that compiled in /blueprint. Once checked against the SPEC they are frozen.
+4. **Each package**, at most three in parallel, each in its own worktree; a [critical piece](../install.md#models-reasoning-and-window) runs on a stronger model:
    - A fresh **tester** writes the package's tests against the interfaces, with expected values taken from the scenarios. The orchestrator checks they fail for the right reason, with 0 skipped.
    - A fresh **coder** makes them green and wires each slice to its entry point. The orchestrator checks that tests and interfaces are unchanged, files stay inside the zone, `check` is green, and the `Entry:` chain exists in code.
    - The coder may return OBJECTION (one round with a fresh tester), STUCK (up to three fresh debuggers) or BLOCKED (escalation).
 5. **End of wave.** A merger subagent merges the ready packages; `check`, build and slow commands run on the merged tip. The next wave never starts from red; the owner gets one line per wave.
-6. **Escalation.** Triggers: a design change, a slicing error, an unsigned irreversible step, a red that three debuggers cannot fix, a disputed test, a spec ambiguity. A fresh refuter first looks for the answer in the docs and code; otherwise the agent asks the owner one question with a recommendation. Only the blocked package and its dependants wait.
+6. **Escalation.** Triggers: a design change, a slicing error, an unsigned irreversible step, a red that three debuggers cannot fix, a disputed test, a spec ambiguity. It is handled at once, never saved for the end of the wave: the owner gets one line that something is stuck, a fresh refuter looks for the answer in the docs and code, and if there is none the agent asks right away, with options and a recommendation. Only the blocked package and its dependants wait; the rest keeps running.
 7. **Finish.** `check` and build on the tip, a Definition of Done per package, and a report of changes, untouched areas and concerns. Next: /review-code.
 
 ## Inputs and outputs
@@ -33,7 +33,7 @@
 | `.scratch/<feature>/SPEC.md` (approved), or the mini-spec | Branch `build/<feature>` with commits; temporary `build/<feature>-Pn` branches and worktrees |
 | `.scratch/<feature>/TASKS.md` (approved packages) | `TASKS.md`: statuses, escalation questions, `owner`/`blocker` packages, build log |
 | ADRs, `GLOSSARY.md`, `CODING_STANDARDS.md` | SPEC §13 entries for escalation answers that change the design |
-| SPEC §16 commands and fixtures list | Final build report in chat |
+| SPEC §16 commands and fixtures list, `MODELS.md`, `design/interfaces.patch` | Final build report in chat |
 
 ## Borrowed
 

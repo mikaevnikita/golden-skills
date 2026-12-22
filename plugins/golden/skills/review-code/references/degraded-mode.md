@@ -17,8 +17,8 @@ Mutation probes run in a temporary worktree or a temporary copy of the repo, nev
 
 ## Verify, then fix
 
-Check every citation as usual. For the fix round you play the roles in order, each by its brief in [fix-briefs.md](fix-briefs.md): tester (commit the tests before any production change), fixer (never touching the tester's files or §17 interfaces; your own mechanical diff check still applies), then re-checker on the fixed items only. One round; stop.
+Check every citation as usual. For the fix round you play the roles in order, each by its brief in [fix-briefs.md](fix-briefs.md): tester (commit the tests before any production change), fixer (never touching the tester's files or §17 interfaces; your own mechanical diff check still applies), then the repeat reviewer on the fixes. You wrote those fixes, so save the draft and ask the owner to run `/clear` and `/review-code` again; the clean session starts with the repeat review. At most three rounds.
 
 ## Restartable
 
-If the session runs long, the draft REVIEW-REPORT.md is the restart point: it records the tip, the lenses done and their blocks. A fresh `/review-code` that finds a draft for the same tip continues with the next lens instead of starting over.
+If the session runs long, the draft REVIEW-REPORT.md is the restart point: it records the tip, the lenses done and their blocks. A fresh `/review-code` that finds a draft for the same tip continues with the next lens, or with the repeat review if fixes are recorded, instead of starting over. The draft's "Fixes" table says which round is next.

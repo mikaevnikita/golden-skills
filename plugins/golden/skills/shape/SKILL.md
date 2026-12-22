@@ -10,6 +10,8 @@ Interview the owner until you can predict their answers, and write down what the
 
 This needs a live owner. In a non-interactive run (CI, scheduled job, autonomous loop), report the underspecified ask as a blocker and stop.
 
+Every question, gate and summary goes to the owner by [references/ask-owner.md](references/ask-owner.md): through the question tool, in plain language, without internal codes.
+
 ## Start
 
 1. Read `GLOSSARY.md` at the repo root, the ADRs (`docs/adr/` or the repo's own location), `AGENTS.md`/`CLAUDE.md`, and the code in the area. If `.scratch/<feature>/SPEC.md` already exists, resume from it: §13 holds what is decided and §12 what is open. If the owner brings back answers from an addressee, log each answer in §13 marked "from <addressee>", remove the §12 items it closes, and leave "don't know" answers in §12.
@@ -24,22 +26,15 @@ This needs a live owner. In a non-interactive run (CI, scheduled job, autonomous
    - If the work is several features at once, propose splitting it first and interview one piece at a time.
    - If it needs more than one session with the route still unclear, or bundles several independently testable capabilities, propose /wayfinder instead.
    - If short mode passes ~10 questions, propose switching to full.
-4. **Raw idea branch.** If there is a problem but no chosen solution, propose the idea-refine branch. Once the owner agrees, read [references/idea-refine.md](references/idea-refine.md) and follow it. After the owner picks a direction, return here to ordinary rounds.
+4. **Models.** In the same call as the mode, ask which models do the work ([references/models.md](references/models.md)), unless `.scratch/<feature>/MODELS.md` exists. This command is the role "Interview, design".
+5. **Raw idea branch.** If there is a problem but no chosen solution, propose the idea-refine branch. Once the owner agrees, read [references/idea-refine.md](references/idea-refine.md) and follow it. After the owner picks a direction, return here to ordinary rounds.
 
 ## Rounds
 
-Map the work as a **design tree**: each decision branches into the decisions that hang off it. The **frontier** is every decision whose prerequisites are settled. Ask it in **rounds** of at most 3–5 questions. If one question depends on another that is still open in the same round, it goes in a later round.
+Map the work as a **design tree**: each decision branches into the decisions that hang off it. The **frontier** is every decision whose prerequisites are settled. Ask it in **rounds** of at most 4 questions, one call of the question tool each. If one question depends on another that is still open in the same round, it goes in a later round.
 
-```
-Confidence: ~NN% — missing: <…>
+Before each round, one line in chat: `Confidence: ~NN% — missing: <…>`. Each question says what will happen for the user, gives 2–4 options with what each costs, and puts the recommended one first with the reason: the evidence or reasoning behind it.
 
-❓ **Q1 — <title>**: <question; the options, if any>
-➡️ <recommended answer> — <why: the evidence or reasoning behind it>
-
-❓ **Q2 — …**
-```
-
-- Word each question so that "yes" accepts the recommendation. The owner may answer by number ("1 yes, 2 the second, 3 no because…").
 - The recommendation is a guess you can be visibly wrong about. Sometimes guess in a direction you expect the owner to push back on.
 - After each round, recompute the frontier: answers unblock new branches. If an answer changes an earlier decision, reopen that branch.
 - **Want vs should-want.** When an answer sounds like best practice rather than a want ("scalable", "clean", "the standard way", "I should probably…"), ask: *"If you didn't have to justify this to anyone, what would you actually want?"*
@@ -78,26 +73,28 @@ Post the mini-spec in chat:
 **<feature>**: mini-spec
 Outcome · User · Why now · Success · Constraint · Out of scope   (one line each; Out of scope is mandatory)
 User stories
-- US-1 As <actor>, I want <…>, so that <…>. Accept: <one observable line>
+- As <actor>, I want <…>, so that <…>. Accept: <one observable line>
 Key decisions: <decision, close to the owner's words>
 Test seams: <seam> — catches <…> / doesn't catch <…>   (the highest seam that tests the behaviour, existing ones first, as few as possible)
 Tech notes & spikes: <…>
 Open questions: <question> → <who answers>
-ок?
+Risks: <what can go wrong> → <what it means>   (from the fresh design review; open ones, then those already fixed)
 ```
 
+**Before you post it**, write it to `.scratch/<feature>/SPEC.md` with `Status: draft` (`.scratch/` gitignored) and have a fresh agent review it, by [references/design-review.md](references/design-review.md). Fix what is yours, ask what is the owner's, and put every risk that held on the page. The file numbers the stories (`US-1`, …) for later agents; the chat does not. Then ask for approval through the question tool.
+
 On an explicit "ок" (see below), this is the light Gate 1. Then:
-1. Save the mini-spec exactly as approved to `.scratch/<feature>/SPEC.md`, headed `Status: approved <date>`, and make sure `.gitignore` contains `.scratch/`. Then create `.scratch/<feature>/TASKS.md` as [references/tasks-queue.md](references/tasks-queue.md) says (`Base:` is the branch checked out now) with one package P1: `Source: shape`, `Approved: mini-spec ок <date>`, `Run by: /build`, the user stories as its tasks, `Tests:` from `Test seams:`. Fresh agents (the reviewer, a later session) cannot see this chat; the file is the only copy they get.
-2. For each technical decision that is hard to reverse, surprising without context **and** a real choice between alternatives, write a short ADR yourself in the repo's ADR location (default `docs/adr/NNNN-slug.md`); one that contradicts an existing ADR says "Contradicts ADR-N, because…" and replaces it. Post one line per ADR: `ADR-NNNN: <decision> (hard to reverse / surprising / chose X over Y)`.
+1. Save the mini-spec exactly as approved to `.scratch/<feature>/SPEC.md`, headed `Status: approved <date>`. Then create `.scratch/<feature>/TASKS.md` as [references/tasks-queue.md](references/tasks-queue.md) says (`Base:` is the branch checked out now) with one package P1: `Source: shape`, `Approved: mini-spec ок <date>`, `Run by: /build`, the user stories as its tasks, `Tests:` from `Test seams:`, and a `Model:` line if a part of it is critical ([references/models.md](references/models.md)), naming that part. Fresh agents (the reviewer, a later session) cannot see this chat; the file is the only copy they get.
+2. For each technical decision that is hard to reverse, surprising without context **and** a real choice between alternatives, write a short ADR yourself in the repo's ADR location (default `docs/adr/NNNN-slug.md`); one that contradicts an existing ADR says "Contradicts ADR-N, because…" and replaces it. Post one line per ADR: `Decision recorded: <decision>, because <why>; instead of <alternative> (<file path>)`.
 3. End your turn and name the next step, normally /build in this session, unless the owner's "ок" already said what to do next.
 
 ## Finish: full mode
 
-By now the SPEC already holds every decision. Restate in chat: the six §1 lines; the user stories, one line each; Not Doing; open questions with their addressees; spikes. Ask "ок?". On an explicit "ок", set `Status: interviewed <date>` and tell the owner that the next step is /blueprint, which they start. **Terminal turn**: stop there. Do not start /blueprint, write ADRs or plan tasks.
+By now the SPEC already holds every decision. Restate in chat: the six §1 lines; the user stories, one line each; Not Doing; open questions with their addressees; spikes. Ask for approval through the question tool. On an explicit "ок", set `Status: interviewed <date>` and tell the owner that the next step is /blueprint, which they start. **Terminal turn**: stop there. Do not start /blueprint, write ADRs or plan tasks.
 
 ## What counts as "ок"
 
-Only an explicit "ок", "yes" or "да" in answer to the restate. These are not consent:
+Only an explicit approval in answer to the restate: the approve option, or "ок", "yes", "да". These are not consent:
 - "whatever you think" means they are delegating. Ask again, with two concrete options to choose between.
 - "sounds good" or "sure, let's go" may be a polite exit. Ask: "Anything you'd change?"
 - Silence, or moving on to something else, is not consent. Ask whether you missed something.
@@ -119,4 +116,5 @@ A correction is folded in, and you restate again.
 - [ ] Restate given with all six lines; explicit "ок" received.
 - [ ] Every confirmed term is in `GLOSSARY.md`.
 - [ ] Full mode: every SPEC claim traces to §13; `.scratch/` is gitignored; `Status: interviewed`; turn ended.
+- [ ] Short mode: a fresh agent reviewed the mini-spec; every risk that held was shown with its consequence.
 - [ ] Short mode: the approved mini-spec is saved to `.scratch/<feature>/SPEC.md` and TASKS.md holds it as P1; an ADR was written for each decision meeting all three conditions, or none qualified.

@@ -4,9 +4,22 @@ All notable changes to golden-skills are recorded here. The format follows [Keep
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
 ### Added
 
 - `docs/install.md`: an Updating section with the update command for each install route.
+- **Design check before code.** `/blueprint` and short `/shape` send the design to a fresh agent before approval. Every risk that holds is shown to the owner in plain language with its consequence.
+- **Interfaces are compiled before they are approved.** `/blueprint` typechecks the domain interfaces as stubs in a throwaway worktree; `/build` starts from the patch that compiled.
+- **Models, reasoning and window per kind of work.** The first command offers standard settings or your own choice and saves it in `.scratch/<name>/MODELS.md`. See `docs/install.md`.
+- **Critical pieces go to a stronger model.** Subagents for them start on Opus with high or max reasoning; when the session itself does the work, the agent offers a separate agent or a switch of the session.
+
+### Changed
+
+- **Questions to the owner** go through the question dialog (`AskUserQuestion` in Claude Code), with what the user will see, options and a recommendation, in plain language and without internal codes. Rounds are at most 4 questions. Chat summaries follow the same rule, and `ACCEPTANCE.md` puts the words first and the ID last.
+- `/review-code` automatically repeats the review of the fixes with a fresh subagent, up to three rounds, instead of one round with a re-check.
+- `/build` and `/review-code` raise a blocker as soon as it appears instead of at the end of the wave or the review.
+- `scripts/validate.sh` checks that all shared reference copies are identical, not only `tasks-queue.md`.
 
 ## [0.1.2] - 2026-12-20
 
@@ -50,7 +63,8 @@ First public release.
   - `docs/install.md`.
 - `scripts/validate.sh`: structural checks for names, links, skill independence, shared copies and manifests.
 
-[Unreleased]: https://github.com/mikaevnikita/golden-skills/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/mikaevnikita/golden-skills/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/mikaevnikita/golden-skills/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/mikaevnikita/golden-skills/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/mikaevnikita/golden-skills/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/mikaevnikita/golden-skills/releases/tag/v0.1.0

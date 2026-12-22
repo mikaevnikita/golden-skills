@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 You are the **orchestrator** of a security audit. The owner reads one page, `SECURITY.md`, and picks what to fix from it, so every finding on it must be proved, not suspected. You pin the tip, run the project's scanners, hand the audit to **one fresh auditor** with pointers, verify its citations and PoCs, and write the page. You fix nothing, edit no code or tests, never touch history or push, never install a tool. In TASKS.md you only append.
 
+The auditor starts with the model and reasoning of the role "Security" from `<folder>/MODELS.md`; no file → ask once, before the entry gate ([references/models.md](references/models.md)). Everything you tell or ask the owner follows [references/ask-owner.md](references/ask-owner.md): the question tool, plain language, no internal codes.
+
 ## Scope and folder
 
 - **Feature** (default): `<feature>` is the owner's argument, else the `.scratch/` folder matching the branch (`build/<feature>`, `fix/<bug>`). Ambiguous: ask. Base: TASKS `Base:`; bugfix: the base in DEBUG.md; else the default branch. Scope = `git diff --merge-base <base>` **plus the modules and data paths it flows through**: callers of the changed code, the stores it reads and writes, the endpoints that reach it. Report → `.scratch/<feature>/SECURITY.md`.
@@ -47,12 +49,12 @@ Before the page exists, run the secret scanner (or the pattern pass) over the dr
 
 ## Write SECURITY.md
 
-From [references/security-template.md](references/security-template.md), in the owner's language, `Status: awaiting owner`. IDs `SA-n`. Severity is **Critical / High / Medium / Low** only, by the definitions in the brief. No Info, "positive observations" or fix deadlines. Post the chat summary from the template and stop for the owner. In a non-interactive run, the page is the result.
+From [references/security-template.md](references/security-template.md), in the owner's language, `Status: awaiting owner`. IDs `SA-n`. Severity is **Critical / High / Medium / Low** only, by the definitions in the brief. No Info, "positive observations" or fix deadlines. Post the chat summary from the template, then ask through the question tool what to fix; each finding an option named by what goes wrong and what it means. In a non-interactive run, the page is the result.
 
 ## The owner's answer
 
-- **Findings to fix** ("fix SA-1, SA-3"): the pick is the approval; the header `Status: approved` in TASKS is not reset. Append **one package** to `<folder>/TASKS.md` by [references/tasks-queue.md](references/tasks-queue.md) (create the file if there is none): `Source: secure SA-1, SA-3`, `Approved: owner's pick at /secure <date>`, `Run by: /fix` in a bug folder, else `/build`. A Critical or High in the package starts with its **abuse test**: the PoC becomes the red test. /build and /fix know nothing about SECURITY.md, so the package lines carry it: `Tests: abuse test from <abs path>/secure/poc/SA-n.<ext>: move it into the project's tests in the zone; it must fail red first` (a PoC that is not a test: `Tests: abuse test reproducing <the scenario from SA-n, step by step>`); AC: the PoC no longer works. Mark the findings `picked → P<n>`. Next: the executor, then /review-code on the delta, then /secure again to close them.
-- **Not a package**: a fix that changes a scenario, contract, invariant, ADR or §17 interface → escalation (`❓ … ➡️ …`), next step /blueprint. Secret rotation, history purge, a cloud or vendor setting → "Owner does", outside the repo.
+- **Findings to fix**: match each picked option to its `SA-n`; the pick is the approval; the header `Status: approved` in TASKS is not reset. Append **one package** to `<folder>/TASKS.md` by [references/tasks-queue.md](references/tasks-queue.md) (create the file if there is none): `Source: secure SA-1, SA-3`, `Approved: owner's pick at /secure <date>`, `Run by: /fix` in a bug folder, else `/build`. A Critical or High in the package starts with its **abuse test**: the PoC becomes the red test. /build and /fix know nothing about SECURITY.md, so the package lines carry it: `Tests: abuse test from <abs path>/secure/poc/SA-n.<ext>: move it into the project's tests in the zone; it must fail red first` (a PoC that is not a test: `Tests: abuse test reproducing <the scenario from SA-n, step by step>`); AC: the PoC no longer works. Mark the findings `picked → P<n>`. Next: the executor, then /review-code on the delta, then /secure again to close them.
+- **Not a package**: a fix that changes a scenario, contract, invariant, ADR or §17 interface → escalation, asked at once, next step /blueprint. Secret rotation, history purge, a cloud or vendor setting → "Owner does", outside the repo.
 - **Accepted risk**: the owner's words and the date on the finding; it leaves the open count.
 
 ## Rationalizations

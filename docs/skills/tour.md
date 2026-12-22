@@ -17,7 +17,7 @@ Onboards the owner into the current project over several sessions: a mission, a 
 1. **Read the state.** `MISSION.md`, learning records, lesson names, `NOTES.md` and `reference/map.md`. If files the map cites changed since its `@sha`, those parts are refreshed before teaching.
 2. **First session**, in turns with the owner:
    - **Mission**: interview until it is concrete and has a horizon ("ship features in billing within two weeks"); its Out of scope names modules the tour skips.
-   - **Starting level**: 3–5 questions in one message; answers that change what to teach become learning records.
+   - **Starting level**: 3–4 questions in one call of the question dialog; answers that change what to teach become learning records.
    - **Map**: `reference/map.md` (structure, modules in Mermaid, key flows, commands, where to look for what), and `RESOURCES.md` seeded.
    - **Lesson 1** on the first flow the mission needs.
 3. **Later runs.** A specific request is taught if it serves the mission, else /explain is offered. Otherwise the next lesson, one flow or module at a time, inside what the learning records say is known.

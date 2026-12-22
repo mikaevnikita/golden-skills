@@ -82,6 +82,29 @@ npx skills@latest update
 - `GLOSSARY.md` at the root (the first skill that agrees a term creates it).
 - Recommended environment settings, not required by any skill: auto mode or a permissive allowlist, sandboxing, deny rules for destructive git commands and for reading secrets. `/retro` can propose an optional enforcement layer.
 
+## Models, reasoning and window
+
+The first command of a feature, bug or audit asks which models should do the work and saves the answer in `.scratch/<name>/MODELS.md`; later commands reuse it. The standard settings:
+
+| Work | Model | Reasoning |
+|---|---|---|
+| Interview, design | Opus 5.6 | high |
+| Coding, tests, performance | Sonnet 5.6 | medium |
+| Review, security | Opus 5.6 | high |
+| Acceptance | Sonnet 5.6 | high |
+| PR | Sonnet 5.6 | low |
+
+The context window is 200k for all.
+
+**Critical pieces** go to Opus on high or max reasoning, whatever the table says: where a mistake would lose money or data, open access, could not be undone or would go unnoticed, or where the logic is hard in itself. `/blueprint` gives such a piece its own package and names it on the approval page. In `/build` its subagents start on the stronger model. When the work runs in your own session (`/fix`, a small feature), the agent stops before the piece and offers a separate agent on Opus, or the commands to switch the session.
+
+In Claude Code, subagents get their model and reasoning automatically. Two things work differently:
+
+- **Your own session.** A skill cannot switch the model it runs on. It tells you the commands once, for example `/model opus` and `/effort high`.
+- **The window.** It is one setting for the session and its subagents: `CLAUDE_CODE_DISABLE_1M_CONTEXT=1`. If you choose 200k, the skill adds it to `.claude/settings.local.json` of the project, and it works from the next session. To go back, remove that line.
+
+In another harness the skill uses its own controls and says what it could not set.
+
 ## Checking the package
 
 ```bash

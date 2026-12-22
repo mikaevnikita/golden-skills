@@ -34,7 +34,7 @@ Formats: [references/glossary-format.md](references/glossary-format.md) (entry f
   - /wayfinder: draft in `.scratch/<effort>/adr/`, moved on the map gate;
   - short path (/shape short mode): right after the mini-spec "ок";
   - anywhere else (/build, /fix, a conversation): at the moment of the decision, on the current branch.
-- **Post one line** per ADR written: `ADR-NNNN: <decision> — <why it clears the bar: hard to reverse / surprising / chose X over Y>`.
+- **Post one line** per ADR written: `Decision recorded: <decision>, because <why>; instead of <alternative> (<file path>)`.
 - **Repo convention first**: location, numbering, template, statuses. Default when none: `docs/adr/NNNN-slug.md`, a title and 1–3 sentences. When the repo's own evidence conflicts (two folders, two numbering schemes), show the owner; do not add a third.
 - **Contradicting an ADR** is never silent. Say "Contradicts ADR-NNNN, because…", write a new ADR that lists the old approach under Considered Options, and delete the old one (git keeps it), unless the repo's convention keeps superseded ADRs.
 - An existing ADR that fails the bar, or that the code has moved on from: point it out with evidence; delete or replace it on the owner's word.

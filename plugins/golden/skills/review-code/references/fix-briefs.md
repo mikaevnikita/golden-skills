@@ -1,6 +1,6 @@
 # Fix briefs
 
-Prompts for the one fix round: a tester (only if a fix-now finding needs a test), a fixer, a re-checker. They run in sequence on the reviewed branch, in the main checkout (the lenses are finished). Fill the `<…>` with pointers only. Refer to findings by their REVIEW-REPORT.md IDs (`SPEC-1`, `STD-3`, `COR-2`, `TST-1`, `SEC-1`, `PERF-1`, `A11Y-1`); hand over the finding text, its citation and its suggested fix, never your own retelling of the code.
+Prompts for a fix round: a tester (only if a fix-now finding needs a test), a fixer, a repeat reviewer. Each round starts all of them fresh; at most three rounds. They run in sequence on the reviewed branch, in the main checkout (the lenses are finished). Fill the `<…>` with pointers only. Refer to findings by their REVIEW-REPORT.md IDs (`SPEC-1`, `STD-3`, `COR-2`, `TST-1`, `SEC-1`, `PERF-1`, `A11Y-1`); hand over the finding text, its citation and its suggested fix, never your own retelling of the code.
 
 ## Tester
 
@@ -55,21 +55,23 @@ Report (exactly this shape)
 
 Check after the fixer: `git diff <before>..HEAD` over test files and §17 interface files is empty; each commit touches only files its finding names, or their direct callers; `check` and build green with 0 skipped. DESIGN items join the escalations; OBJECTION items stay open for the owner with the evidence.
 
-## Re-checker
+## Repeat reviewer
+
+Fresh every round. It gets no earlier review report and no fixer report, only the pointers below.
 
 ```markdown
-Check whether these fixes resolved their findings. This is a spot check of the fixed items only, not a new review.
+Review these fixes. You have not seen this code before; the people who fixed it are not here to explain it.
 
 - Findings and their fix commits: <ID — finding text and citation — fix sha(s)>, one per line
-- Repo: <abs path>, branch <branch> at <new tip sha>
+- Repo: <abs path>, branch <branch>; fix diff: `git diff <tip before this round>..<new tip>`
+- SPEC: <abs path>/.scratch/<feature>/SPEC.md | DEBUG.md | none; `CODING_STANDARDS.md`, root `REVIEW.md` if present
+- Checklists: <abs paths of lens-correctness.md, lens-tests.md and the lens of each fixed finding>
 - Check outputs after the fix: <abs paths>
 
-For each finding read its fix diff (`git show <sha>`) and the code around it. Report per finding:
-- RESOLVED — <evidence: file:line>
-- NOT RESOLVED — <what is still wrong>
-- NEW PROBLEM — <a defect the fix itself introduced, within its hunks: file:line, why>
+1. Per finding: RESOLVED (evidence: `file:line`) | NOT RESOLVED (what is still wrong).
+2. The fix diff itself, by the checklists, together with the callers and callees of every changed function: a new defect, a case the fix misses, behaviour it changed that it should not have, a test that no longer proves anything. Per new finding: label (Critical | Required | Optional | Nit), `file:line`, source, what goes wrong, suggested fix.
 
-Do not report anything outside the fix hunks. Read-only. Discipline skills may be loaded (tdd, codebase-design, domain-and-adr, and frontend-ui, browser-testing or observability if installed); do not invoke slash commands and do not spawn agents.
+Do not review the rest of the feature. No word limit; zero new findings is a valid answer. Read-only. Discipline skills may be loaded (tdd, codebase-design, domain-and-adr, and frontend-ui, browser-testing or observability if installed); do not invoke slash commands and do not spawn agents.
 ```
 
-After the re-check: stop. NOT RESOLVED and NEW PROBLEM items go to the owner as open findings; there is no second fix round.
+After it: verify the citations. NOT RESOLVED and new Critical or Required findings go into the next round, with IDs continuing the lens numbering; new Optional and Nit are only listed. A new finding that would change the design is asked at once. Clean, or the third round done: stop.

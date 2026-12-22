@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 A large effort has arrived wrapped in **fog**: the **destination** can be named, the route to it cannot be seen yet. You find the route. You chart a **map** of **decision tickets**, work them one per session with the owner, and stop when nothing is left to decide before building starts. The owner makes every decision; you find facts, sharpen questions and keep the map honest.
 
+This command and its research subagents are the role "Interview, design" in `.scratch/<effort>/MODELS.md`; no file → ask once ([references/models.md](references/models.md)). Each epic copies that file into its own folder. Everything you tell or ask the owner follows [references/ask-owner.md](references/ask-owner.md): the question tool, plain language, no internal codes.
+
 **Boundary.** Wayfinder decides **what and in which order**; /blueprint decides **how**.
 
 | Wayfinder | /blueprint |
@@ -53,7 +55,7 @@ This needs a live owner for every grilling and spike pick. In a non-interactive 
 1. Load `map.md` and the header lines of each ticket (`Type`, `Status`, `Blocked by`), not every body. Open a resolved ticket's body only when the current question needs it.
 2. **Choose**: the ticket the owner named; otherwise the first **frontier** ticket by number (open, every blocker resolved). No frontier but fog remains → ask the owner how to turn the fog into tickets; the map is not done until the fog is empty. No frontier and no fog → **Converge**.
 3. **Claim** it (`Status: claimed`, saved) before any work.
-4. **Resolve** it as its `Type:` says ([references/ticket-types.md](references/ticket-types.md)). A grilling is short: shape rounds, at most 3–5 questions, each one or two lines with a ➡️ recommendation and its reason. The owner answers; you never answer for them.
+4. **Resolve** it as its `Type:` says ([references/ticket-types.md](references/ticket-types.md)). A grilling is short: shape rounds, at most 4 questions, each one or two lines with options, a recommendation and its reason. The owner answers; you never answer for them.
 5. **Record**: append `## Answer`, set `Status: resolved`, add one line under **Decisions so far** in `map.md`: the ticket's name, linked, and the gist (research tickets get none; their finding enters through the grilling they block). A product or scope decision that meets all three ADR conditions (hard to reverse, surprising without context, a real choice between alternatives) → a draft in `.scratch/<effort>/adr/`. A confirmed term → `GLOSSARY.md` at once.
 6. **Revisit the dependents** before you stop. For every open ticket and fog patch the answer touches: reword it, retype it, graduate fog that is now sharp into a ticket (and delete it from the fog), close what sits beyond the destination as `out-of-scope` with one line under **Out of scope**, delete what is now moot.
 7. Stop. Name the next frontier ticket.
@@ -71,8 +73,8 @@ Append-only. Open a new grilling ticket `Revisit: <old name>` stating what chang
 When the frontier and the fog are both empty:
 
 1. Write `docs/capability-map.md` from [references/capability-map-template.md](references/capability-map-template.md): destination, V1 scope and out of scope, requirement-level constraints, modules with stable ids, dependencies without cycles, build order, and the `For /blueprint` list. Every line traces to a resolved ticket or an ADR draft. If the destination was a decision or a migration, write that result instead and skip the modules.
-2. Post the **short gate on the map** (format in the template): modules and their boundaries, dependency direction, build order, constraints, out of scope, ADR drafts. End with "ок?".
-3. Only an explicit "ок", "yes" or "да" counts. "Whatever you think" is delegation: ask again with two options. "Sounds good" may be a polite exit: ask what they would change. A correction is folded in and the gate posted again.
+2. Post the **short gate on the map** (format in the template): modules and their boundaries, dependency direction, build order, constraints, out of scope, ADR drafts. Then ask for approval through the question tool.
+3. Only an explicit approval counts: that option, or "ок", "yes", "да". "Whatever you think" is delegation: ask again with two options. "Sounds good" may be a polite exit: ask what they would change. A correction is folded in and the gate posted again.
 4. On "ок": set `Status: approved <date>` in `docs/capability-map.md` and `Status: converged` in `map.md`; move the ADR drafts to `docs/adr/` and post one line per ADR. **Terminal turn.** The next step is the first epic in build order. Every epic (one module of the map) runs the standard path: /shape → /blueprint → …; on greenfield, the first epic's /blueprint also lays the foundation (stack, architecture, walking skeleton), so its Gate 1 is the foundation gate. The owner starts it. A **decision** destination has no epics: it ends here, with its ADRs; no /blueprint. A **migration** destination is one feature on the medium path.
 
 ## Rationalizations

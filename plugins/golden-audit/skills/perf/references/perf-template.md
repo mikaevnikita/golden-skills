@@ -105,7 +105,8 @@ Added to the TASKS package (tasks-queue.md) after `Scenarios:`, one `Perf:` line
 PERF: <feature | path> at <sha> — .scratch/<folder>/PERF.md
 Open: Critical <n> · High <n> · Medium <n> · Low <n>
 Thresholds: <n> pass · <n> fail · <n> not measured · Regressions vs base: <n> | no base
-Worst: PA-<n> <title> (<measured: before → now | potential impact>)
+Worst: <what is slow → what users notice> (<measured: before → now | potential impact>)
 Not measured: <list> | nothing
-Pick what to fix ("fix PA-1, PA-3"), accept a risk ("accept PA-6"), or nothing.
 ```
+
+Then the question: what to fix, what to accept as a risk, or nothing.

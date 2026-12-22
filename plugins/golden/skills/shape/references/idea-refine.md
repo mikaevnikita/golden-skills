@@ -5,7 +5,7 @@ Use this branch when the problem is known but no solution has been chosen yet, a
 ## 1. Diverge
 
 1. **Restate as How Might We.** Write one line: "How might we <outcome> for <specific user> without <key constraint>?" Pitch it narrow enough to act on and broad enough to leave room for different solutions, with no solution embedded in it ("…build a chatbot" is a solution, not a problem).
-2. **Ask 2–3 clarifying questions** in the normal round format (each with ➡️ and a reason): who it is for specifically, what success looks like, and the real constraint. Add what has been tried and why now only if they are still unknown. Generate variations only once you know who it is for and what success means.
+2. **Ask 2–3 clarifying questions** as a normal round (each with a recommendation and a reason): who it is for specifically, what success looks like, and the real constraint. Add what has been tried and why now only if they are still unknown. Generate variations only once you know who it is for and what success means.
 3. **Generate 5–8 variations** using the lenses that fit. Each variation gets a name, one or two sentences, and its core bet (what has to be true for it to work):
    - **Inversion**: do the opposite.
    - **Constraint removal**: what if budget, time or technology were no object?
@@ -33,7 +33,7 @@ Use this branch when the problem is known but no solution has been chosen yet, a
 
    Also name what could kill each direction.
 4. **Not Doing.** For the leading direction, list what it deliberately leaves out and why. Focus means saying no to good ideas.
-5. Present the directions with your recommendation (➡️ plus reason). **The owner chooses.**
+5. Present the directions in chat, then ask through the question tool, your recommendation first with its reason. **The owner chooses.**
 
 Format for each direction:
 ```

@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "golden",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "source": "./plugins/golden",
       "description": "Core SDLC rails for coding agents: shape → blueprint → build → review-code → prove → pr, bug path diagnose → fix, plus retro and the tdd, codebase-design and domain-and-adr disciplines. Two human gates per feature.",
       "license": "MIT",
@@ -24,7 +24,7 @@
     },
     {
       "name": "golden-audit",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "source": "./plugins/golden-audit",
       "description": "Optional audit module for golden: security audit (/secure), performance audit (/perf) and telemetry rules (observability).",
       "license": "MIT",
@@ -37,7 +37,7 @@
     },
     {
       "name": "golden-frontend",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "source": "./plugins/golden-frontend",
       "description": "Optional frontend module for golden: UI code rules (frontend-ui) and browser testing (browser-testing).",
       "license": "MIT",
@@ -51,7 +51,7 @@
     },
     {
       "name": "golden-learn",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "source": "./plugins/golden-learn",
       "description": "Optional learning module for golden: /explain a mechanism, /wait-what re-pitch, /tour onboarding into a project.",
       "license": "MIT",

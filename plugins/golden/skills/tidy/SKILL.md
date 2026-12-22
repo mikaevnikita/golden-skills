@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Simplify
 
-You simplify code so that it reads faster, and it must do exactly what it did before. You work in this session, by hand, with no subagents. One commit per simplification. The rules and signals are in [references/simplicity.md](references/simplicity.md). Read them before the first change.
+You simplify code so that it reads faster, and it must do exactly what it did before. You work in this session, by hand, with no subagents. One commit per simplification. The rules and signals are in [references/simplicity.md](references/simplicity.md). Read them before the first change. Picks and questions go to the owner by [references/ask-owner.md](references/ask-owner.md): the question tool, plain language, no internal codes.
 
 ## Scope
 
@@ -43,7 +43,7 @@ In chat, short:
 Simplify · scope: diff vs main (14 files) · check ✓ · build ✓
 Applied (4): a1b2c3d guard clauses in applyCoupon · d4e5f6a rename data → couponRules · …
 Reverted (1): merge price helpers: changed rounding, test red
-Skipped: no tests (1): src/legacy/tax.ts: characterization test? (yes/no)
+Skipped: no tests (1): src/legacy/tax.ts: characterization test offered
 Judgement calls, not applied (2): prop drilling Cart → Line → Price: context or composition?
 ```
 

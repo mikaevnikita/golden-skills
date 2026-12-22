@@ -21,7 +21,7 @@ Append this to the existing `.scratch/<feature>/SPEC.md`, after §13. Write in t
 
 ## Section guidance
 
-**§14 Gate 1.** The one page the owner signs, in the order given in SKILL.md. Written last, kept at the top of the technical part. Every line points to the section that holds the detail. Nothing here that is not elsewhere in the SPEC.
+**§14 Gate 1.** The one page the owner signs, in the order given in SKILL.md. Written last, kept at the top of the technical part. Plain words first; each line ends with the section that holds the detail, in brackets, and the chat version drops the brackets. Nothing here that is not elsewhere in the SPEC.
 
 **§15 Current state.** Greenfield: one line. Brownfield: what exists in the area today and how it behaves, the code paths the change touches, what has tests and what does not. List the **characterization tests** to write before any change (the current behaviour, pinned as it is, bugs included), and note the bugs you found rather than fixing them.
 
@@ -84,7 +84,7 @@ Otherwise `Not needed: <reason>`.
 - **Healthcheck**: endpoint or command, what it checks (liveness: process up; readiness: dependencies such as DB and queues reachable), expected response; covered by a test.
 - **Alerts**: condition; threshold and duration with their source (SLO or history); severity page or ticket; who gets it; runbook in three lines (what it means, first check, escalate). Every alert is actionable.
 
-**§26 Risks.** `Risk | Impact | Trigger | Mitigation`. Risky work also moves early in TASKS.
+**§26 Risks.** `What can go wrong | What it means for users, money, data or time | Trigger | Mitigation | Found by`. Plain words, no codes; the design review's risks are here too. Risky work also moves early in TASKS.
 
 **§27 Assumptions and spikes.**
 - Assumptions: `(agent's assumption) <what> — check: <how>`, heaviest first.

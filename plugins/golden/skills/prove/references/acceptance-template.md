@@ -1,6 +1,6 @@
 # ACCEPTANCE.md template
 
-Write `.scratch/<feature>/ACCEPTANCE.md` in the owner's language. Keep the blocks in this order: the owner reads top-down and should be able to stop after the verdict. Every row names its evidence. A block that does not apply keeps its heading with one line, `N/A (<reason>)`, the reason taken from the SPEC (`Not needed: …`), the mini-spec or DEBUG.md.
+Write `.scratch/<feature>/ACCEPTANCE.md` in the owner's language. Keep the blocks in this order: the owner reads top-down and should be able to stop after the verdict. Every row names its evidence. Words come first everywhere; an ID follows them, in brackets or after `·`, and never stands alone. A block that does not apply keeps its heading with one line, `N/A (<reason>)`, the reason taken from the SPEC (`Not needed: …`), the mini-spec or DEBUG.md.
 
 ```markdown
 # ACCEPTANCE: <feature>
@@ -11,32 +11,32 @@ Base: <ref>@<sha> · Tip: <sha> · Review: REVIEW-REPORT.md (tip after fixes <sh
 
 ## 1. Verdict
 **READY** | **NOT READY**
-- <why, one line per blocker, with its R-n and block> | <READY: what was proved, in one line>
+- <what is wrong → what it means, one line per blocker> (R-n) | <READY: what was proved, in one line>
 
 ## 2. Deviations from SPEC and escalations
-- Changed with the owner's answer: <Q-n: what changed, §13 line>
-- Not as approved: <R-n · what differs · file:line · SPEC line>
-- Not built: <packages / scenarios, blocked: Q-n>
-- Open escalations: <E-n / Q-n, still unanswered>
+- Changed with your answer: <what changed and why> (Q-n)
+- Not as approved: <what differs → what it means> · file:line · SPEC line (R-n)
+- Not built: <what does not work yet, and the question it waits for> (Pn, Q-n)
+- Questions still open: <the question in words> (Q-n)
 <or: none>
 
 ## 3. Invariants → tests
-| I-n | Rule | Test | Result |
+| Rule | Test | Result | ID |
 |---|---|---|---|
-| I-1 | Balance never negative | tests/wallet.prop.test.ts:12 `balance_never_negative` (property) | ✓ |
-| I-2 | Coupon used once per order | — | **✗ NO TEST** · R-1 |
+| Balance never negative | tests/wallet.prop.test.ts:12 `balance_never_negative` (property) | ✓ | I-1 |
+| Coupon used once per order | — | **✗ NO TEST** | I-2 · R-1 |
 
 ## 4. Scenarios → tests
-| S-n | Scenario | Test (file:name) | Result |
+| Scenario | Test (file:name) | Result | ID |
 |---|---|---|---|
-| S-1 | Valid coupon → total 90.00 | tests/coupons.int.test.ts:30 `applies_10_percent` | ✓ pass, literal 90.00 asserted |
-| S-4 | Expired coupon → "Coupon expired" | tests/coupons.int.test.ts:58 | ✗ fail · R-2 |
+| Valid coupon → total 90.00 | tests/coupons.int.test.ts:30 `applies_10_percent` | ✓ pass, literal 90.00 asserted | S-1 |
+| Expired coupon → "Coupon expired" | tests/coupons.int.test.ts:58 | ✗ fail | S-4 · R-2 |
 Small feature: one row per US `Accept:` line.
 
 ## 5. Where to look
 - Contracts: <openapi.yaml: POST /coupons, new 409 error>
 - Migrations: <db/migrations/0042_coupons.sql: new table, down path present>
-- Domain: <src/domain/coupon.ts: Coupon, applyCoupon(); I-2 enforced in redeem()>
+- Domain: <src/domain/coupon.ts: Coupon, applyCoupon(); "once per order" enforced in redeem()>
 - ADRs: <docs/adr/0007-…md>
 - Glossary: <GLOSSARY.md diff: terms added, changed, removed>
 
@@ -52,10 +52,10 @@ Must fail: `<action>` → expected `<error>` → got `<output>` ✓
 Only what SPEC §25 approved.
 | Item | Approved | Evidence | Result |
 |---|---|---|---|
-| Flag `coupons_v2` | §25, default off | src/flags.ts:14; tests on/off: tests/coupons.flag.test.ts:8, :22 | ✓ |
-| Rollback | §25: flag off, then revert | flag off = old path (test :22); revert clean | ✓ |
-| Migration 0042 | §18, reversible | up → down → up: prove/migrate.txt | ✓ |
-| Alert "coupon failures" | §25 | — | ✗ rule not in repo · R-3 |
+| Flag `coupons_v2` | yes, default off | src/flags.ts:14; tests on/off: tests/coupons.flag.test.ts:8, :22 | ✓ |
+| Rollback | yes: flag off, then revert | flag off = old path (test :22); revert clean | ✓ |
+| Migration 0042 | yes, reversible | up → down → up: prove/migrate.txt | ✓ |
+| Alert "coupon failures" | yes | — | ✗ rule not in repo · R-3 |
 | Load test | Not needed: internal, ~20 users | — | N/A |
 
 ## 8. Thresholds
@@ -67,9 +67,9 @@ Not measured:
 - <metric> — <why: no command / needs staging>
 
 ## 9. Open
-- Review findings not fixed (REVIEW-REPORT.md): <ID · label · one line> | none
+- Review findings not fixed (REVIEW-REPORT.md): <what is wrong → what it means · label> (ID) | none
 - Audits: security/perf audit not run (neither report present; a remark only if a risky path in CLAUDE.md requires it) — or one line each:
-- /secure: SECURITY.md missing | stale (sha <x>, code changed since) | open Critical <n> | open High <n> | ok — <highlight: R-n, why it matters here>
+- /secure: SECURITY.md missing | stale (sha <x>, code changed since) | open Critical <n> | open High <n> | ok — <highlight: why it matters here> (R-n)
 - /perf: PERF.md <same>
 - Accepted risks: <risk · from SPEC §26 or the owner's words, date>
 
@@ -81,9 +81,9 @@ Cannot be checked from the repo:
 
 ## Owner's decision
 <written after the answer>
-Fix: R-1, R-3 → TASKS.md P<n> — next: /build | /fix
-Escalations: <R-n → /blueprint | /diagnose>
-Risks accepted: <R-n, the owner's words if any>
+Fix: <what, in words> (R-1, R-3) → TASKS.md P<n> — next: /build | /fix
+Escalations: <what, in words> (R-n) → /blueprint | /diagnose
+Risks accepted: <what, in words; the owner's words if any> (R-n)
 <or: accepted <date>>
 ```
 
@@ -95,13 +95,16 @@ Risks accepted: <R-n, the owner's words if any>
 
 ## Chat summary
 
+Remarks by what is wrong and what it means, not by ID.
+
 ```
 ACCEPT <feature> · tip <sha> · mode full · risk standard
-NOT READY — R-1 I-2 has no test · R-2 S-4 fails · R-4 p95 240 ms > 200 ms
-Invariants 4/5 · scenarios 11/12 · walk ✓ (must-fail ✓) · release 3/4 · thresholds 2 ok, 1 over, 1 not measured
-Open: review 3 (Optional 2, Nit 1) · /secure: missing, highlighted (§24 payments) · /perf: ok
-Owner confirms: 3 items
-Remarks: R-1 … · R-2 … · R-3 … · R-4 …
+NOT READY
+- <what is wrong> → <what it means for users, money, data>   (each blocking remark)
+Rules proved by a test 4/5 · scenarios 11/12 · walked by hand ✓ (the forbidden step was refused ✓) · release 3/4 · thresholds 2 ok, 1 over, 1 not measured
+Not blocking: <remarks in words> · review leftovers: 3 minor · security audit not run (payments are touched) · performance audit ok
+Only you can confirm: <items>
 .scratch/<feature>/ACCEPTANCE.md
-Which remarks to fix? Or accept.
 ```
+
+Then the question: accept, or which remarks to fix.

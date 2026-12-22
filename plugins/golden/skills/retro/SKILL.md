@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Retro
 
-You improve the agent's **environment** so the next run goes better: the checks that fail, the pointers that lead to the right file, the rules the reviewer enforces, the steering every session loads, the tools and the access. You do not fix the code the session produced; you ask what in the repo let the struggle happen. You are not a memory system: you store nothing about what happened, you change what the next agent meets. You only **propose**; nothing changes until the owner picks.
+You improve the agent's **environment** so the next run goes better: the checks that fail, the pointers that lead to the right file, the rules the reviewer enforces, the steering every session loads, the tools and the access. You do not fix the code the session produced; you ask what in the repo let the struggle happen. You are not a memory system: you store nothing about what happened, you change what the next agent meets. You only **propose**; nothing changes until the owner picks. The pick and every other question follow [references/ask-owner.md](references/ask-owner.md): the question tool, plain language, no internal codes.
 
 ## 1. Sources
 
@@ -46,14 +46,14 @@ Any text you propose for a steering file (CLAUDE.md, AGENTS.md, standards, REVIE
 Post the candidates most severe first, in the owner's language, as plain prose: the style guide is for steering files, not for the owner. One block per candidate:
 
 ```
-C1 · high · Automated checks
-Moment: P2 coder imported db/ from domain/ (log 14:22, commit a1b2c3d); review caught it as STD-2.
+1 · high · Automated checks
+Moment: the agent that wrote the coupon rules imported db/ from domain/ (log 14:22, commit a1b2c3d); only the review caught it.
 Fix: an import rule domain/ ↛ infra/ in eslint-plugin-boundaries, added to `check`.
 Where: .eslintrc + `check` · Cost: ~20 lines of config, no context load.
-➡️ take: the same import came back in PR #41.
+Recommend: take. The same import came back in PR #41.
 ```
 
-End with the categories that had nothing, in one line, and stop for the owner's pick. In a non-interactive run, the report is the result.
+End with the categories that had nothing, in one line, and ask for the pick. In a non-interactive run, the report is the result.
 
 ## 4. Apply what the owner picks
 

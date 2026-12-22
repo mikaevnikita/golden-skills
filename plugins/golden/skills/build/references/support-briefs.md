@@ -8,6 +8,7 @@ Prompts for the other fresh subagents /build starts: the interface materializer,
 Materialize the domain interfaces of feature <feature> exactly as signed, so tests can be written against them.
 
 - Source: <abs path>/.scratch/<feature>/SPEC.md §17 (signatures, invariants, errors); §16 commands; §15 project structure if greenfield
+- Compiled at design time: <abs path>/.scratch/<feature>/design/interfaces.patch | none. Apply it (`git apply`); if it does not apply or differs from §17, write the files from §17 and report the difference
 - Branch: build/<feature> at <sha>; `CODING_STANDARDS.md` at the repo root, if present
 
 1. Write the types, use cases and ports from §17 into the modules §17 names, signatures unchanged: same names, parameters, return and error types. Keep the invariant and ordering comments.

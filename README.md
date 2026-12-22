@@ -79,7 +79,7 @@ flowchart LR
 
     S0(["<b>small</b>"]) --> S1["/shape short<br/>mini-spec,<br/>TASKS.md P1"] --> S2{{"light Gate 1"}} --> S3["/build<br/>one session,<br/>test first"] --> S4["/review-code<br/>one fresh reviewer"] --> S5["/prove<br/>short mode"] --> S6{{"Gate 2"}} --> S7["/pr<br/>draft PR"]
 
-    M0(["<b>medium</b>"]) --> M1["/shape<br/>business part<br/>of SPEC.md"] --> M2["/blueprint<br/>design, TASKS.md,<br/>ADR drafts"] --> M3{{"Gate 1"}} --> M4["/build<br/>waves: fresh tester,<br/>then fresh coder"] --> M5["/review-code<br/>fresh reviewer<br/>per lens"] --> M6["/prove<br/>checker and walker"] --> M7{{"Gate 2"}} --> M8["/pr<br/>draft PR"]
+    M0(["<b>medium</b>"]) --> M1["/shape<br/>business part<br/>of SPEC.md"] --> M2["/blueprint<br/>design, TASKS.md,<br/>fresh design check"] --> M3{{"Gate 1"}} --> M4["/build<br/>waves: fresh tester,<br/>then fresh coder"] --> M5["/review-code<br/>fresh reviewer<br/>per lens"] --> M6["/prove<br/>checker and walker"] --> M7{{"Gate 2"}} --> M8["/pr<br/>draft PR"]
 
     L0(["<b>large</b>"]) --> L1["/wayfinder<br/>decision tickets,<br/>one per session"] --> L2{{"map gate"}} --> L3["each epic:<br/>the medium path"]
     L2 -.->|"decision destination"| L4["ADRs,<br/>no epics"]
@@ -115,7 +115,7 @@ A **command** is invoked by you as `/name`. A **discipline** is loaded by the ag
 | [/shape](docs/skills/shape.md) | command | Interview the owner until you share one understanding; write the business part of `SPEC.md` (or a short mini-spec) |
 | [/blueprint](docs/skills/blueprint.md) | command | Technical design, slicing plan in `TASKS.md` and draft ADRs, then Gate 1 |
 | [/build](docs/skills/build.md) | command | Build the approved plan wave by wave (fresh tester, then fresh coder), or a small feature in one session |
-| [/review-code](docs/skills/review-code.md) | command | Fresh reviewer per lens, one round of fixes, `REVIEW-REPORT.md` |
+| [/review-code](docs/skills/review-code.md) | command | Fresh reviewer per lens, fixes reviewed again by a fresh one, `REVIEW-REPORT.md` |
 | [/prove](docs/skills/prove.md) | command | Gate 2: fresh acceptance checks into `ACCEPTANCE.md` with a READY / NOT READY verdict |
 | [/pr](docs/skills/pr.md) | command | Squash the accepted tip, strip workflow files, open a self-contained draft PR |
 | [/diagnose](docs/skills/diagnose.md) | command | Find a bug's proved cause and lock it with a red regression test; ends at the fix gate |
@@ -158,15 +158,16 @@ A **command** is invoked by you as `/name`. A **discipline** is loaded by the ag
 | Fakes tests | On the medium path the tester and the coder are different fresh agents, and the coder never edits tests; on the bug path the red regression test is frozen |
 | Context drift and lost attention | State on disk in `.scratch/<feature>/`, a new session per stage, a fresh subagent per package, short `SKILL.md` files with details in `references/` |
 | Over-engineering | A fresh reviewer with a "what is unnecessary" lens, `/tidy`, an ADR threshold, deep-module vocabulary |
-| Poor planning paid for late | `/shape` offers a recommended answer to each question; `/blueprint` slices into vertical slices before any code; greenfield starts with a walking skeleton |
-| Human fatigue | Two one-page gates, soft escalations, a risk level set by risky paths declared in `CLAUDE.md`, not by the agent's opinion |
+| Poor planning paid for late | `/shape` offers a recommended answer to each question; a fresh agent checks the design and the interfaces are compiled before the owner approves; `/blueprint` slices into vertical slices before any code; greenfield starts with a walking skeleton |
+| Human fatigue | Two one-page gates, questions in plain language with options and a recommendation, blockers that hold only their own task, a risk level set by risky paths declared in `CLAUDE.md`, not by the agent's opinion |
 
 The full table, with the skills behind each row, is in [PAPER.md](PAPER.md#how-golden-skills-addresses-the-problems).
 
 ## Principles
 
 - **Two human gates per feature.** Design before code, acceptance before the PR. Everything else is covered by `check` and a fresh reviewer.
-- **Autonomy between the gates.** The agent stops only for a deviation from the approved design, an irreversible step (migrations, auth, payments, data deletion, secrets), a test that will not go green after N attempts, or debug leftovers at `/pr`. Escalations are soft: only the blocked task and its dependants wait.
+- **Autonomy between the gates.** The agent stops only for a deviation from the approved design, an irreversible step (migrations, auth, payments, data deletion, secrets), a test that will not go green after N attempts, or debug leftovers at `/pr`. A blocker is raised at once, and only the blocked task and its dependants wait.
+- **The design is checked before code.** A fresh agent looks for what will go wrong, and the owner sees every risk with its consequence before approving.
 - **Fresh context per job.** A new session per stage, a fresh subagent per work package, state in files.
 - **Mechanics into checks, judgement into standards.** Anything a tool can verify goes into `check`. Prose rules stay only for what tools cannot catch.
 - **A skill is the difference from default behaviour.** Its body holds only what the model gets wrong without it, plus the rationalizations it uses to skip steps.
@@ -217,6 +218,12 @@ In Codex, run `codex plugin marketplace upgrade golden-skills`. With the `skills
 </details>
 
 <details>
+<summary><b>Which models does it use?</b></summary>
+
+The first command of a feature offers standard settings per kind of work (for example Opus for design and review, Sonnet for coding and tests, a 200k window) and lets you choose your own. The answer is saved in `.scratch/<feature>/MODELS.md` and reused by later commands. The full table is in [docs/install.md](docs/install.md#models-reasoning-and-window).
+</details>
+
+<details>
 <summary><b>Can I use the core without the modules?</b></summary>
 
 Yes. The core never depends on a module. Where a module would help, a core skill names it "if installed": `/review-code` runs diff-level security and performance lenses itself and leaves the deep audits to `/secure` and `/perf` when `golden-audit` is there.
@@ -231,7 +238,7 @@ Yes, sequentially and more slowly. `/build` has a degraded mode: the same checks
 <details>
 <summary><b>How is /review-code different from Claude Code's built-in /code-review?</b></summary>
 
-It reviews against what you approved, not the diff alone: the SPEC and the Definition of Done. It runs one fresh reviewer per lens, opens every cited `file:line` before acting on a finding, fixes Critical and Required findings in one round, and saves `REVIEW-REPORT.md` to `.scratch/`, where `/prove` reads it. It is also portable to any harness. Claude Code's built-in reviewers still read your root `REVIEW.md`, so you can use both.
+It reviews against what you approved, not the diff alone: the SPEC and the Definition of Done. It runs one fresh reviewer per lens, opens every cited `file:line` before acting on a finding, fixes Critical and Required findings, has a fresh subagent review the fixes, and saves `REVIEW-REPORT.md` to `.scratch/`, where `/prove` reads it. It is also portable to any harness. Claude Code's built-in reviewers still read your root `REVIEW.md`, so you can use both.
 </details>
 
 ## Credits

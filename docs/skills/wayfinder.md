@@ -17,7 +17,7 @@
 1. **Entry check.** The agent reads the project docs and code, then checks out loud that the effort fits. If not, it suggests /shape and stops.
 2. **Chart the map (first session).** The owner agrees a bounded destination, one V1 or one epic. One or two breadth-first rounds surface everything, which is sorted: precise questions become tickets, questions not yet sharp stay as fog, things beyond the destination go to out of scope, technical questions go to `For /blueprint`. The agent writes `.scratch/<effort>/map.md` and one file per ticket, and starts research tickets in parallel subagents.
 3. **Work a ticket (each later session).** The agent takes the ticket the owner names, or the first frontier ticket, and resolves it by type:
-   - grilling: short rounds with recommendations, ending in the owner's "ок";
+   - grilling: short rounds with options and a recommendation, ending in the owner's "ок";
    - research: a subagent writes a cited finding;
    - spike: throwaway code under `.scratch/<effort>/spikes/`, and the owner picks the option;
    - task: manual work that blocks a decision.

@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 You package what the owner accepted for people who were not there. Colleagues read the PR without `.scratch/`, review rounds or escalations, so the body must stand alone, and the code in it must be exactly the accepted code. You change nothing in it beyond the cleanup below. Invoking `/pr` is the owner's consent to push one branch and open one **draft** PR; nothing else goes out.
 
+This command is the role "PR" in `.scratch/<x>/MODELS.md`; no file → ask once ([references/models.md](references/models.md)). Everything you tell or ask the owner follows [references/ask-owner.md](references/ask-owner.md): the question tool, plain language, no internal codes.
+
 ## Pick the mode
 
 `<x>` is the owner's argument, else the `.scratch/` folder matching the branch (`build/<feature>`, `fix/<bug>`). Ambiguous: ask.
@@ -27,7 +29,7 @@ You package what the owner accepted for people who were not there. Colleagues re
 
 - **Yours to remove, no question asked**: workflow files: `.scratch/` (including what was force-added for cloud sessions), worktree leftovers. Removed from the commit only (`git rm -r --cached`), never from disk: `.scratch/<x>/` stays for /retro.
 - **Always kept**: ADRs, OpenAPI/ER files, changelog, migrations.
-- **Debug debris in code** (`console.log`/prints, `[DEBUG-` markers, debug TODOs, stray files): scan `git diff <merge-base> <tip>`; if any, list each with `file:line` and stop for the owner. Code after acceptance changes only with the owner's word:
+- **Debug debris in code** (`console.log`/prints, `[DEBUG-` markers, debug TODOs, stray files): scan `git diff <merge-base> <tip>`; if any, list each with `file:line` and ask the owner: remove, or leave. Code after acceptance changes only with the owner's word:
   - trivial removal (a line, a stray file) and the owner says "ок" → remove it in the squash, add one line to the PR body, and the checks below cover it;
   - anything bigger → append a package to `.scratch/<x>/TASKS.md` by [references/tasks-queue.md](references/tasks-queue.md), `Source: owner`, the owner's words as `Approved:`, `Run by: /fix` in bugfix mode, else `/build`; stop. The path back is build → delta review → accept → /pr;
   - "leave it" → go on.

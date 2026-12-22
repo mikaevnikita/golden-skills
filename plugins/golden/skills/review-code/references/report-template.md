@@ -45,19 +45,21 @@ Test <file:name> unchanged since <sha> ✓ · red at <sha>: <symptom line> ✓ �
 ## Security | Performance | Accessibility   (only the lenses that ran)
 
 ## Fixes
-| ID | Label | Tester | Fixer | Re-check |
-|---|---|---|---|---|
-| TST-1 | Required | a1b2c3d (red→green) | — | RESOLVED |
-| COR-2 | Critical | b2c3d4e | c3d4e5f | RESOLVED |
-| STD-3 | Required | — | NOT FIXED: check red, reverted | open |
+| Round | ID | Label | Tester | Fixer | Repeat review |
+|---|---|---|---|---|---|
+| 1 | TST-1 | Required | a1b2c3d (red→green) | — | RESOLVED |
+| 1 | COR-2 | Critical | b2c3d4e | c3d4e5f | RESOLVED; new: COR-4 Required |
+| 1 | STD-3 | Required | — | NOT FIXED: check red, reverted | open |
+| 2 | COR-4 | Required | — | d4e5f6a | RESOLVED |
+Last pass: clean | stopped after round 3, open: <IDs>
 `check` and build after fixes: ✓ · fix commits: <range>
 
 ## Escalations
-❓ **E1 — <ID>: <title>**: <what the fix would change in SPEC/ADR/interface, the evidence, the options>
-➡️ <recommendation> — <why>
+**E1 — <ID>: <title>**: <what the fix would change in SPEC/ADR/interface, the evidence, the options, the recommendation and why>
+Owner's answer: <their words, date> | not answered yet
 
 ## Open for the owner
-<every finding not fixed: Optional, Nit, NOT FIXED, OBJECTION with its evidence, NOT RESOLVED, NEW PROBLEM; one line each, by lens>
+<every finding not fixed: Optional, Nit, NOT FIXED, OBJECTION with its evidence, NOT RESOLVED after the last round; one line each, by lens>
 
 ## Pre-existing (not fixed)
 <defects and dead code already at the base, by lens>
@@ -98,11 +100,15 @@ Ship-readiness (rollout, monitoring, rollback, the owner's approval) belongs to 
 
 ## Chat summary
 
+Findings by what goes wrong, not by ID.
+
 ```
 REVIEW <feature> · tip <sha> · lenses: Spec, Standards, Correctness, Tests, Security
-Spec 0/1/0/0 · Standards 0/2/3/1 · Correctness 1/0/1/0 · Tests 0/1/0/0 · Security 0/0/1/0   (Critical/Required/Optional/Nit)
-Worst per lens: SPEC-1 … · STD-2 … · COR-1 … · TST-1 … · SEC-1 …
-Fixed 4 · open 6 · escalations 1 (E1: …) · thresholds: 2 ok, 1 not measured
+Critical 1 · Required 4 · Optional 5 · Nit 1
+Worst found: <per lens with a finding: what went wrong → what it would have meant> — fixed | open
+Fixed 5 in 2 rounds · last repeat review: clean · open 6, all minor
+Your decisions: <the question in words → the answer> | none
+Thresholds: 2 ok, 1 not measured (<which, why>)
 .scratch/<feature>/REVIEW-REPORT.md
 Next: /prove
 ```

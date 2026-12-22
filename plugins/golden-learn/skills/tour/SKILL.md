@@ -36,9 +36,9 @@ One mission per project. Changing it: confirm with the owner first, then update 
 
 ## First session
 
-In this order; each step is a turn with the owner, not a guess.
+In this order; each step is a turn with the owner, not a guess. Questions follow [references/ask-owner.md](references/ask-owner.md): the question tool where there are options, plain language.
 1. **Mission.** Interview until it is concrete and has a horizon: "ship features in billing within two weeks", not "understand the codebase". Write `MISSION.md`; its **Out of scope** names the modules the tour will not cover.
-2. **Starting level.** 3–5 questions in one message: the stack and its version they have used; a similar architecture they have worked in; what in this repo they have already read, run or changed; anything they know they lack. Write one learning record per answer that changes what to teach, with the depth claimed ("used Postgres daily, never wrote a migration"). Claimed knowledge sets the floor; a quiz miss later lowers it.
+2. **Starting level.** 3–4 questions in one call: the stack and its version they have used; a similar architecture they have worked in; what in this repo they have already read, run or changed; anything they know they lack. Write one learning record per answer that changes what to teach, with the depth claimed ("used Postgres daily, never wrote a migration"). Claimed knowledge sets the floor; a quiz miss later lowers it.
 3. **Map.** Build `reference/map.md` from the repo by [references/project-map.md](references/project-map.md), and seed `RESOURCES.md` with what you read for it.
 4. **Lesson 1**, on the first flow the mission needs.
 
@@ -71,7 +71,7 @@ Offers only: the owner may decline and get the next lesson.
 | Thought | Reality |
 |---|---|
 | "I know how projects like this are laid out" | This one may differ. Open the file; cite `file:line@sha`. |
-| "Skip the level check, the mission says enough" | Without it lesson 1 assumes what the owner never saw. 3–5 questions. |
+| "Skip the level check, the mission says enough" | Without it lesson 1 assumes what the owner never saw. 3–4 questions. |
 | "The map can wait, start teaching" | The map is the first thing they will return to. It comes before lesson 1. |
 | "They clicked the right answer, record it" | Evidence is an explanation or an exercise, not a click. |
 | "They can try the change themselves to learn it" | Exercises read and run; they do not edit. The first change goes through /shape. |

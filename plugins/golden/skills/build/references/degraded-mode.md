@@ -24,4 +24,4 @@ You play every role yourself, one at a time, sequentially on `build/<feature>`:
 
 ## Escalation
 
-A blocked package is skipped, with its question in TASKS. Continue with the next package that does not depend on it (by TASKS or by an overlapping file zone). End the turn with the open questions only when everything left is blocked or waiting. Without a fresh refuter, do the refuter pass yourself before asking: search the SPEC, ADRs, glossary and code for the answer, and write down where you looked.
+Ask the owner as soon as the blocker is confirmed (SKILL.md, "Escalation"). An answer unblocks the package at once; without one it is skipped, with its question in TASKS. Continue with the next package that does not depend on it (by TASKS or by an overlapping file zone). End the turn, repeating the open questions, only when everything left is blocked or waiting. Without a fresh refuter, do the refuter pass yourself before asking: search the SPEC, ADRs, glossary and code for the answer, and write down where you looked.

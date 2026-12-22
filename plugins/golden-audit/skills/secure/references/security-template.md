@@ -96,7 +96,8 @@ Accepted risks: <SA-n, the owner's words>
 SECURITY: <feature | path> at <sha> — .scratch/<folder>/SECURITY.md
 Open: Critical <n> · High <n> · Medium <n> · Low <n>
 ⚠ <pushed secret: rotate first> (only if any)
-Worst: SA-<n> <title> (PoC ✓ | not run)
+Worst: <what an attacker can do → what it costs you> (proved | not run)
 Not checked: <list> | nothing
-Pick what to fix ("fix SA-1, SA-3"), accept a risk ("accept SA-6"), or nothing.
 ```
+
+Then the question: what to fix, what to accept as a risk, or nothing.

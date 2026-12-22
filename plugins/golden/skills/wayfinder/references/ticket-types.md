@@ -13,19 +13,14 @@ Each type is **HITL** (resolved only in a live exchange with the owner, who spea
 
 ## Grilling
 
-The shape round format, kept short:
+A shape round, kept short: through the question tool by [ask-owner.md](ask-owner.md), each question one or two lines, the recommended option first with a one-line reason.
 
-```
-❓ **Q1 — <title>**: <question in one or two lines; the options, if any>
-➡️ <recommended answer> — <why, one line: the evidence or reasoning>
-```
-
-- At most 3–5 questions a round; a question that depends on another open one waits for the next round. Word each so "yes" accepts the recommendation.
+- At most 4 questions a round; a question that depends on another open one waits for the next round.
 - One ticket, one decision. When the talk drifts to another ticket's question, note it there and come back.
 - Open by linking the research findings and resolved tickets this one rests on, one line each, so the owner sees why the question is asked.
 - Facts are yours: read the code, the docs, the research. Ask the owner only what is theirs.
 - Fuzzy words ("fast", "many", "secure") become a number or an observable condition the owner confirms. A constraint is written with its number.
-- Close with the decision restated in one to three lines and "ок?". The owner's explicit "ок" resolves the ticket; their words go into `## Answer`.
+- Close with the decision restated in one to three lines and a question to confirm it. The owner's explicit "ок" resolves the ticket; their words go into `## Answer`.
 - You never answer your own questions. A run of bare yeses: ask which recommendation they would push back on.
 
 ## Research
@@ -51,7 +46,7 @@ Replaces a prototype. Use it when the question is "is X feasible and what does i
 - **Timebox** agreed with the owner before you start (default: this session). Out of time → report what you learned and stop.
 - Code only in `.scratch/<effort>/spikes/NN-<slug>/`: throwaway, never imported, never copied into the product, never a foundation for the first epic.
 - Build two or three variants when the question is a choice; one when it is "is it possible".
-- Present what was tried, what was observed or measured, and the cost of each variant, with a ➡️ recommendation and its reason. **Only the owner picks.** The ticket stays `claimed` until they do.
+- Present what was tried, what was observed or measured, and the cost of each variant, with a recommendation and its reason. **Only the owner picks.** The ticket stays `claimed` until they do.
 - `## Answer`: the owner's pick in their words, the evidence, a link to the spike folder. The answer is a product decision or a constraint; the concrete technical solution stays for /blueprint.
 
 ## Task

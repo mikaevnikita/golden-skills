@@ -10,6 +10,8 @@ You find the cause and prove it; you do not fix. The owner reads `.scratch/<bug>
 
 You run in this session, without subagents: the owner watches the loop and the hypotheses as they happen.
 
+This command is the role "Interview, design" in `.scratch/<bug>/MODELS.md`; no file → ask once ([references/models.md](references/models.md)). Everything you tell or ask the owner follows [references/ask-owner.md](references/ask-owner.md): the question tool, plain language, no internal codes.
+
 ## Start
 
 1. **Folder**: `<bug>` is a short kebab-case name from the owner's argument or the symptom; everything goes in `.scratch/<bug>/`. A DEBUG.md already there → resume from it: `awaiting fix gate` with the owner's answer in this message → go to "The owner's answer"; sent back by /fix (three attempts without green) or by acceptance ("the cause is wrong") → the confirmed hypothesis becomes refuted with that evidence, the loop and the red test stay if they still assert the symptom, and you continue at Hypotheses. A fix commit already on `fix/<bug>` (the acceptance case) is undone with `git revert` first, so you probe the buggy code and the history stays for /retro.
@@ -58,7 +60,7 @@ Before you show anything:
 2. `git log <base>..fix/<bug>` is exactly the red-test commit (or empty when there is no seam; on resume, plus a reverted fix and its revert); the test (or loop) is red at the tip with the recorded symptom.
 3. DEBUG.md complete: cause and proof, red sha, the proposed approach (the minimal change at the cause) with 1–2 alternatives, door and blast radius, rollback, and **Escalation zone**: the fix touches migrations, auth, payments, data deletion, secrets or a risky path from `CLAUDE.md` → name it, so the owner decides with it in view. `Status: awaiting fix gate`.
 
-Post the chat summary from the template and **stop**. In a non-interactive run, DEBUG.md is the result.
+Post the chat summary from the template, ask through the question tool (the proposed fix, each alternative, or rethink the design; what each means for users and what it risks) and **stop**. In a non-interactive run, DEBUG.md is the result.
 
 ## The owner's answer
 

@@ -56,16 +56,17 @@ Posted in chat, one screen:
 ```
 **<initiative>**: capability map
 Destination: <one line>
-Modules (id — responsibility — depends on):
+Modules (name — responsibility — depends on):
 - identity — accounts, roles, sign-in — —
 - billing — plans, invoices, payments — identity
 Build order: identity → billing, notifications → reporting
-Constraints: C-1 …; C-2 …
+Constraints: <one line each, in words>
 Out of scope: <one line each>
-ADR drafts: ADR-NNNN: <decision> (hard to reverse / surprising / chose X over Y)
+Decisions to record: <decision>, because <why>; instead of <alternative>
 Where I'm unsure: <the weakest boundary or ordering call, and why>
-For /blueprint: <count> questions handed over
-ок?
+Left for the technical design: <count> questions
 ```
+
+Then ask for approval through the question tool.
 
 The owner checks boundaries, dependency direction and build order. Getting the map wrong is expensive; reviewing these lines is not.

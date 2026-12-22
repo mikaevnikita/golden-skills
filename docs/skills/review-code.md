@@ -2,7 +2,7 @@
 
 > Package: `golden`  ·  Invocation: owner command
 
-A review in the session that wrote the code is confirmation bias. /review-code hands the finished diff to fresh reviewers, one per lens, checks their citations, runs one round of fixes and writes `.scratch/<feature>/REVIEW-REPORT.md`. It runs on every path after the build step (after /build on the small and medium paths, after /fix on the bug path) and before /prove.
+A review in the session that wrote the code is confirmation bias. /review-code hands the finished diff to fresh reviewers, one per lens, checks their citations, has the fixes made and reviewed again by a fresh subagent, and writes `.scratch/<feature>/REVIEW-REPORT.md`. It runs on every path after the build step (after /build on the small and medium paths, after /fix on the bug path) and before /prove.
 
 ## When to use
 
@@ -19,7 +19,7 @@ A review in the session that wrote the code is confirmation bias. /review-code h
 2. **Entry gate.** Clean tree and a finished build; blocked and waiting packages are reviewed as excluded, not missing. `check`, build and the slow commands run once, with outputs saved under `.scratch/<feature>/review/`; red stops the review. Thresholds from the SPEC are run or marked `not measured`. For a bugfix, a mechanical Prove-It check: the regression test is unchanged, red at the red sha and green at HEAD.
 3. **Lenses.** Always Spec, Standards, Correctness and Tests. Security, Performance and Accessibility only when the diff or SPEC triggers them. Each choice is announced with its reason.
 4. **Verify.** Every finding is a hypothesis until its `file:line` and quoted rule or SPEC line are opened at the tip. Citations that do not resolve go under "Unverified" and are not fixed.
-5. **One fix round.** A finding that would change the SPEC, an ADR or an approved domain interface becomes an escalation for the owner. Critical and Required findings, plus dead code this diff introduced, are fixed: a fresh tester writes any missing test first, a fresh fixer changes code without touching tests, and a fresh re-checker looks only at the fixed items. Then it stops; there is no second round.
+5. **Fix, then review again.** A finding that would change the SPEC, an ADR or an approved domain interface is asked at once, before the fixes start. Critical and Required findings, plus dead code this diff introduced, are fixed: a fresh tester writes any missing test first, and a fresh fixer changes code without touching tests. Then a fresh reviewer automatically reads the fixes and the code they touch. Anything Critical or Required still open goes round again with new agents, at most three rounds; what is left is asked at once.
 6. **Report.** REVIEW-REPORT.md has one block per lens with Critical/Required/Optional/Nit labels inside it, no ranking across lenses, and the Definition of Done item by item. Next: /prove.
 
 ## Inputs and outputs
@@ -45,7 +45,7 @@ A review in the session that wrote the code is confirmation bias. /review-code h
 
 **Changed or left out:**
 - One fresh reviewer per lens rather than Addy's single five-axis review, and no overall reviewer on top: each lens gets a narrow, clean context.
-- One fix round instead of fixing until every Critical is closed: reviews do not converge, and what is left goes to Gate 2.
+- The repeat review reads only the fixes and what they touch, and stops after three rounds: reviewing the whole diff until it is clean does not converge.
 - No multi-model review (Addy): it breaks portability.
 - Dead code this diff introduced is deleted without asking; old dead code is only listed.
 - The report stays internal and is not commented on the PR, unlike `implement-spec`.
